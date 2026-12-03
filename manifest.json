@@ -1,10 +1,10 @@
 {
-  "rev": 2,
+  "rev": 3,
   "minVersionCode": 12,
   "files": [
     {
       "path": "config.json",
-      "sha256": "c306757de7133303760995868c3ee568c799811580361320fecd5aa228f8f51d"
+      "sha256": "f4fe3a574350d0acdcaea53d0f519ab07c2902765544dc38965f156c4a173fb6"
     }
   ]
 }
