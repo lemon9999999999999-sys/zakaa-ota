@@ -1,0 +1,9 @@
+{
+  "_": "إعدادات تشغيل ذكاء — تُقرأ عند كل تشغيل بلا تثبيت حزمة جديدة",
+
+  "machineShape": "NvidiaTeslaT4",
+  "queueMax": 180,
+
+  "_machineShape": "نوع مسرّع Kaggle: NvidiaTeslaT4 لبطاقتي T4، NvidiaL4، TpuV5E8",
+  "_queueMax": "ثواني الانتظار في طابور كرت الرسومات قبل الانتقال للمعالج"
+}
