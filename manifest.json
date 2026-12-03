@@ -1,24 +1,24 @@
 {
-  "rev": 6,
-  "minVersionCode": 12,
+  "rev": 7,
+  "minVersionCode": 13,
   "files": [
     {
-      "path": "r6/config.json",
+      "path": "r7/config.json",
       "dest": "config.json",
       "sha256": "f4fe3a574350d0acdcaea53d0f519ab07c2902765544dc38965f156c4a173fb6"
     },
     {
-      "path": "r6/app.js",
+      "path": "r7/app.js",
       "dest": "www/app.js",
-      "sha256": "06326adfdeeda05563ac4e159faa9b660956973c5c7a331e66533b361f42b28f"
+      "sha256": "5b7bceda2e71e50a20b6f1ad317bddeb3ec3bcd02a8c9ef0af5f1eacb1cae822"
     },
     {
-      "path": "r6/index.html",
+      "path": "r7/index.html",
       "dest": "www/index.html",
-      "sha256": "7d8eeb1943a362152ef07b02f59bf71e7ffe97e32d7d17c010d3cea93e30976d"
+      "sha256": "715200cf6b125d1d77c0da846839807c0e805fdfb9cb9c9258567fe7864793c1"
     },
     {
-      "path": "r6/styles.css",
+      "path": "r7/styles.css",
       "dest": "www/styles.css",
       "sha256": "fe7bb4be8695f032386591d4a0ceddfae73afa59e939637929368966085ee04a"
     }
