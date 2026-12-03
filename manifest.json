@@ -1,9 +1,9 @@
 {
-  "rev": 8,
+  "rev": 9,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r8/config.json",
+      "path": "r9/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
