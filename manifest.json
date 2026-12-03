@@ -1,0 +1,22 @@
+{
+  "rev": 1,
+  "minVersionCode": 12,
+  "files": [
+    {
+      "path": "config.json",
+      "sha256": "f4fe3a574350d0acdcaea53d0f519ab07c2902765544dc38965f156c4a173fb6"
+    },
+    {
+      "path": "www/app.js",
+      "sha256": "98cadf769d43691e46a09607ddd3aa2aa03fa1fb1e99e55a644d8f3b58ae6956"
+    },
+    {
+      "path": "www/styles.css",
+      "sha256": "fe7bb4be8695f032386591d4a0ceddfae73afa59e939637929368966085ee04a"
+    },
+    {
+      "path": "www/index.html",
+      "sha256": "7d8eeb1943a362152ef07b02f59bf71e7ffe97e32d7d17c010d3cea93e30976d"
+    }
+  ]
+}
