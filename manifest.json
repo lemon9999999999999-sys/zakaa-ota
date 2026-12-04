@@ -1,19 +1,19 @@
 {
-  "rev": 36,
+  "rev": 37,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r36/config.json",
+      "path": "r37/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r36/app.js",
+      "path": "r37/app.js",
       "dest": "www/app.js",
-      "sha256": "66fdf09862bcc2a4032b14dd308b069ae13682d7a541baa9296d6434264302c2"
+      "sha256": "7d74c7cb1dd881860c64acbc42fb012e21f581614d486ecd729523b6de201d0a"
     },
     {
-      "path": "r36/dark.css",
+      "path": "r37/dark.css",
       "dest": "www/dark.css",
       "sha256": "557f1a8441b102e130422dd30df4e365b90fa0d6f7ff9349fa68e663ccc0ca6b"
     },
@@ -23,29 +23,29 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r36/index.html",
+      "path": "r37/index.html",
       "dest": "www/index.html",
       "sha256": "69768f3c44ff62c012f3711d59ebaa8a033488960f19ce0b4ff3aedabae0478e"
     },
     {
-      "path": "r36/styles.css",
+      "path": "r37/styles.css",
       "dest": "www/styles.css",
       "sha256": "4266d08ba26e3e5aca91f77ffe4880364071424dbbfc316c24a59d91c439a640"
     },
     {
-      "path": "r36/tts.js",
+      "path": "r37/tts.js",
       "dest": "www/tts.js",
-      "sha256": "b4ef326272e33012b37d64eb4d7d85f0766008177a292dbe6187009bc83619b0"
+      "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r36/voice.css",
+      "path": "r37/voice.css",
       "dest": "www/voice.css",
-      "sha256": "02d8b6d665340f1114ecdc653436039bc906c8793eeb4093bc5d6c081e98da3b"
+      "sha256": "9ebb8e6a5f898e55a98330ed95751797518333b8e2f297894fa86fb762e7b5e9"
     },
     {
-      "path": "r36/voice.js",
+      "path": "r37/voice.js",
       "dest": "www/voice.js",
-      "sha256": "db07a679441b4562be11e5d9ce10dedd2f420b2c249819358cb0eb0b923b7a74"
+      "sha256": "9611ae50bf9a3b91c913921d749a896d57366015a5646da12a605ccddd2e1728"
     }
   ]
 }
