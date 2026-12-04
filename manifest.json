@@ -1,16 +1,21 @@
 {
-  "rev": 35,
+  "rev": 36,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r35/config.json",
+      "path": "r36/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r35/app.js",
+      "path": "r36/app.js",
       "dest": "www/app.js",
-      "sha256": "51ab388c792335207b04b605e85c19e5c81611df91b2bde4e926ff86dfecdaba"
+      "sha256": "66fdf09862bcc2a4032b14dd308b069ae13682d7a541baa9296d6434264302c2"
+    },
+    {
+      "path": "r36/dark.css",
+      "dest": "www/dark.css",
+      "sha256": "557f1a8441b102e130422dd30df4e365b90fa0d6f7ff9349fa68e663ccc0ca6b"
     },
     {
       "path": "r17/fonts/RevPixel.ttf",
@@ -18,19 +23,29 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r35/index.html",
+      "path": "r36/index.html",
       "dest": "www/index.html",
-      "sha256": "ad448eb3d160fe6ad2516d615d8c088c244aa25337f5f6ea751b9b8dcfc0adc8"
+      "sha256": "69768f3c44ff62c012f3711d59ebaa8a033488960f19ce0b4ff3aedabae0478e"
     },
     {
-      "path": "r35/styles.css",
+      "path": "r36/styles.css",
       "dest": "www/styles.css",
       "sha256": "4266d08ba26e3e5aca91f77ffe4880364071424dbbfc316c24a59d91c439a640"
     },
     {
-      "path": "r35/tts.js",
+      "path": "r36/tts.js",
       "dest": "www/tts.js",
-      "sha256": "5d80a8f6049d25cb28658265828eddccc76dcc5512351eec672c0dd68de372b3"
+      "sha256": "b4ef326272e33012b37d64eb4d7d85f0766008177a292dbe6187009bc83619b0"
+    },
+    {
+      "path": "r36/voice.css",
+      "dest": "www/voice.css",
+      "sha256": "02d8b6d665340f1114ecdc653436039bc906c8793eeb4093bc5d6c081e98da3b"
+    },
+    {
+      "path": "r36/voice.js",
+      "dest": "www/voice.js",
+      "sha256": "db07a679441b4562be11e5d9ce10dedd2f420b2c249819358cb0eb0b923b7a74"
     }
   ]
 }
