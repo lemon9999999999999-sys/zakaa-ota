@@ -1,19 +1,19 @@
 {
-  "rev": 38,
+  "rev": 39,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r38/config.json",
+      "path": "r39/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r38/app.js",
+      "path": "r39/app.js",
       "dest": "www/app.js",
-      "sha256": "d742d63867be7c07ec109d3c81a0be1917272c2e5c5415405bd61e5bcbc1bf6d"
+      "sha256": "314f47748a3b6a81898665de71d1b52cafbdfe2bd1cdfe16f1b1383849807a6e"
     },
     {
-      "path": "r38/dark.css",
+      "path": "r39/dark.css",
       "dest": "www/dark.css",
       "sha256": "557f1a8441b102e130422dd30df4e365b90fa0d6f7ff9349fa68e663ccc0ca6b"
     },
@@ -23,29 +23,29 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r38/index.html",
+      "path": "r39/index.html",
       "dest": "www/index.html",
       "sha256": "69768f3c44ff62c012f3711d59ebaa8a033488960f19ce0b4ff3aedabae0478e"
     },
     {
-      "path": "r38/styles.css",
+      "path": "r39/styles.css",
       "dest": "www/styles.css",
       "sha256": "4266d08ba26e3e5aca91f77ffe4880364071424dbbfc316c24a59d91c439a640"
     },
     {
-      "path": "r38/tts.js",
+      "path": "r39/tts.js",
       "dest": "www/tts.js",
       "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r38/voice.css",
+      "path": "r39/voice.css",
       "dest": "www/voice.css",
       "sha256": "9ebb8e6a5f898e55a98330ed95751797518333b8e2f297894fa86fb762e7b5e9"
     },
     {
-      "path": "r38/voice.js",
+      "path": "r39/voice.js",
       "dest": "www/voice.js",
-      "sha256": "8f3ab063f696bac3eb05806bd4a29e167f6bfec35ed359b3d669a2c21d29efd2"
+      "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
   ]
 }
