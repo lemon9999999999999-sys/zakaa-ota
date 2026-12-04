@@ -1,16 +1,16 @@
 {
-  "rev": 19,
+  "rev": 20,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r19/config.json",
+      "path": "r20/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r19/app.js",
+      "path": "r20/app.js",
       "dest": "www/app.js",
-      "sha256": "36dc3d9fe8983ac7b51f2df5f79119c657b86588560f5813e705a2719b03358f"
+      "sha256": "227e258388bed81eadeddd480535d70e3db5bb64671ec43d9367c58d3e9b07a8"
     },
     {
       "path": "r17/fonts/RevPixel.ttf",
@@ -18,12 +18,12 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r19/index.html",
+      "path": "r20/index.html",
       "dest": "www/index.html",
       "sha256": "c6904e6e5e4dba06f0fccbbd205e05d7239e040a8d5260ebd866ab0119b0381b"
     },
     {
-      "path": "r19/styles.css",
+      "path": "r20/styles.css",
       "dest": "www/styles.css",
       "sha256": "a5e94986788a92467940627d223b0a28bf40ea63c739ee59a5069133c8995c1e"
     }
