@@ -1,16 +1,16 @@
 {
-  "rev": 34,
+  "rev": 35,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r34/config.json",
+      "path": "r35/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r34/app.js",
+      "path": "r35/app.js",
       "dest": "www/app.js",
-      "sha256": "15dc1b0735d306480a82e0b6034db6b08137e125eef5dea259a9df378d563688"
+      "sha256": "51ab388c792335207b04b605e85c19e5c81611df91b2bde4e926ff86dfecdaba"
     },
     {
       "path": "r17/fonts/RevPixel.ttf",
@@ -18,17 +18,17 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r34/index.html",
+      "path": "r35/index.html",
       "dest": "www/index.html",
       "sha256": "ad448eb3d160fe6ad2516d615d8c088c244aa25337f5f6ea751b9b8dcfc0adc8"
     },
     {
-      "path": "r34/styles.css",
+      "path": "r35/styles.css",
       "dest": "www/styles.css",
       "sha256": "4266d08ba26e3e5aca91f77ffe4880364071424dbbfc316c24a59d91c439a640"
     },
     {
-      "path": "r34/tts.js",
+      "path": "r35/tts.js",
       "dest": "www/tts.js",
       "sha256": "5d80a8f6049d25cb28658265828eddccc76dcc5512351eec672c0dd68de372b3"
     }
