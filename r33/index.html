@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>rev</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="voice.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================ القائمة الجانبية ============================ -->
+  <div id="scrim" class="scrim"></div>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-search">
+      <div class="search-box">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="searchInput" type="text" placeholder="بحث" data-i18n-ph="search" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="sb-actions">
+      <button class="sb-item" id="sbNew">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M16.5 3.5l4 4L8 20l-4.5.5L4 16z"></path></svg>
+        <span data-i18n="newChat">محادثة جديدة</span>
+      </button>
+      <button class="sb-item" id="sbSearch">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <span data-i18n="searchChats">بحث في المحادثات</span>
+      </button>
+      <button class="sb-item" id="sbLibrary">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 5h5v14H4z"></path><path d="M10.5 5h5v14h-5z"></path><path d="M17 6.2l3 .8-3.2 13-2.8-.8z"></path></svg>
+        <span data-i18n="library">المكتبة</span>
+      </button>
+    </div>
+
+    <div class="sb-list" id="chatList"></div>
+
+    <div class="sb-foot">
+      <button class="sb-user" id="sbUser">
+        <span class="avatar" id="sbAvatar">ك</span>
+        <span class="sb-user-text">
+          <span class="sb-user-name" id="sbUserName">المستخدم</span>
+          <span class="sb-user-sub" data-i18n="settings">الإعدادات</span>
+        </span>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================================ الشاشة ================================ -->
+  <div id="main" class="main">
+
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" id="btnMenu" aria-label="القائمة">
+        <svg class="ic" viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="14" y2="17"></line></svg>
+      </button>
+
+      <button class="model-btn" id="btnModel">
+        <span id="modelLabel">rev</span>
+        <svg class="ic ic-xs" viewBox="0 0 24 24"><polyline points="6 9.5 12 15.5 18 9.5"></polyline></svg>
+      </button>
+
+      <button class="icon-btn" id="btnNew" aria-label="محادثة جديدة">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M16.5 3.5l4 4L8 20l-4.5.5L4 16z"></path></svg>
+      </button>
+    </header>
+
+    <div class="scroller" id="scroller">
+      <div class="welcome" id="welcome">
+        <div class="wlogo"><span class="wrev">rev</span></div>
+        <h1 class="wtitle" data-i18n="welcome">كيف أستطيع مساعدتك؟</h1>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="thread" id="thread"></div>
+      <div class="thread-pad" id="threadPad"></div>
+    </div>
+
+    <button class="scroll-down" id="scrollDown" aria-label="أسفل">
+      <svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg>
+    </button>
+
+    <footer class="composer-wrap" id="composerWrap">
+      <div class="rc" id="revComputer" hidden>
+        <div class="rc-head" id="rcHead">
+          <span class="rc-dot" id="rcDot"></span>
+          <span class="rc-name">rev computer</span>
+          <span class="rc-step" id="rcStep"></span>
+          <button class="rc-fold" id="rcFold" aria-label="طيّ">
+            <svg class="ic ic-xs" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="rc-body" id="rcBody">
+          <div class="rc-now">
+            <span class="rc-ico" id="rcIco"></span>
+            <span class="rc-using">rev <span id="rcVerb" data-i18n="rcUsing">يستخدم</span> <b id="rcTool">—</b></span>
+          </div>
+          <div class="rc-pill" id="rcPill" hidden></div>
+          <div class="rc-screen" id="rcScreen" hidden>
+            <div class="rc-bar" id="rcBar" hidden><span class="rc-url" id="rcUrl"></span></div>
+            <div class="rc-view" id="rcView"></div>
+            <div class="rc-scrub" id="rcScrub" hidden>
+              <button class="rc-nav" id="rcPrev" aria-label="الإطار السابق">
+                <svg class="ic ic-xs" viewBox="0 0 24 24"><polyline points="17 5 9 12 17 19"></polyline><line x1="6" y1="5" x2="6" y2="19"></line></svg>
+              </button>
+              <button class="rc-nav" id="rcNext" aria-label="الإطار التالي">
+                <svg class="ic ic-xs" viewBox="0 0 24 24"><polyline points="7 5 15 12 7 19"></polyline><line x1="18" y1="5" x2="18" y2="19"></line></svg>
+              </button>
+              <div class="rc-track" id="rcTrack"><i class="rc-fill" id="rcFill"></i><b class="rc-knob" id="rcKnob"></b></div>
+              <span class="rc-cnt" id="rcCnt"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vision-warn" id="visionWarn">
+        <svg class="ic ic-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="13"></line><circle cx="12" cy="16.4" r="1"></circle></svg>
+        <span data-i18n="noVision">النموذج الحالي لا يقرأ الصور</span>
+        <button id="visionSwitch" data-i18n="changeModel">تغيير النموذج</button>
+      </div>
+      <div class="composer" id="composer">
+        <div class="atts" id="atts"></div>
+        <div class="comp-text">
+          <textarea id="input" rows="1" placeholder="اسأل أي شيء" data-i18n-ph="ask" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div class="comp-row">
+          <button class="comp-btn" id="btnPlus" aria-label="إضافة">
+            <svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <button class="comp-btn" id="btnPlug" aria-label="الموصلات">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M9 3.4v4.2"></path><path d="M15 3.4v4.2"></path><path d="M6.6 7.6h10.8v3.1a5.4 5.4 0 01-5.4 5.4a5.4 5.4 0 01-5.4-5.4z"></path><path d="M12 16.1v4.5"></path></svg>
+          </button>
+          <div class="comp-sp"></div>
+          <button class="comp-btn" id="btnMic" aria-label="صوت">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg>
+          </button>
+          <button class="send-btn" id="btnSend" aria-label="إرسال">
+            <svg class="ic ic-send" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="5"></line><polyline points="6 11 12 5 18 11"></polyline></svg>
+            <svg class="ic ic-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================== الأوراق المنبثقة ============================== -->
+  <div class="sheet-scrim" id="sheetScrim"></div>
+
+  <div class="sheet" id="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <button class="sheet-back" id="sheetBack">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+      <div class="sheet-title" id="sheetTitle">اختر النموذج</div>
+      <button class="sheet-close" id="sheetClose">
+        <svg class="ic" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+
+  <!-- ============================== قائمة الخيارات ============================== -->
+  <div class="menu-scrim" id="menuScrim"></div>
+  <div class="popmenu" id="popmenu"></div>
+
+  <!-- ================================ الإعدادات ================================ -->
+  <section class="page" id="settingsPage">
+    <header class="page-top">
+      <button class="icon-btn" id="setBack">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+      <div class="page-title" id="setPageTitle" data-i18n="settings">الإعدادات</div>
+      <div class="icon-btn ghost"></div>
+    </header>
+    <div class="page-body" id="settingsBody"></div>
+  </section>
+
+  <!-- ================================ عارض الملفات ================================ -->
+  <section class="page" id="filePage">
+    <header class="page-top">
+      <button class="icon-btn" id="fileBack">
+        <svg class="ic" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+      <div class="page-title" id="filePageTitle" data-i18n="fileWord">ملف</div>
+      <button class="icon-btn" id="fileDl" aria-label="تنزيل">
+        <svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="15"></line><polyline points="7 10.5 12 15.5 17 10.5"></polyline><path d="M4.5 18.5h15"></path></svg>
+      </button>
+    </header>
+    <div class="page-body file-body" id="fileBody"></div>
+  </section>
+
+  <!-- ================================ نافذة حوارية ================================ -->
+  <div class="dlg-scrim" id="dlgScrim"></div>
+  <div class="dlg" id="dlg">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgText"></p>
+    <input type="text" id="dlgInput" autocomplete="off" spellcheck="false">
+    <div class="dlg-row">
+      <button class="ok" id="dlgOk" data-i18n="ok">حسناً</button>
+      <button class="cancel" id="dlgCancel" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ================================ عارض الصور ================================ -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="إغلاق">
+      <svg class="ic" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+    <img id="lbImg" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <input type="file" id="devFile" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-99px">
+
+</div>
+
+<script src="tts.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
