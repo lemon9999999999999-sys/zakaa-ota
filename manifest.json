@@ -1,16 +1,16 @@
 {
-  "rev": 39,
+  "rev": 40,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r39/config.json",
+      "path": "r40/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r39/app.js",
+      "path": "r40/app.js",
       "dest": "www/app.js",
-      "sha256": "314f47748a3b6a81898665de71d1b52cafbdfe2bd1cdfe16f1b1383849807a6e"
+      "sha256": "d986a614348eb81c4f8d997a9dd523c1fa3f166d0a16234be3045f1b3ee29e42"
     },
     {
       "path": "r39/dark.css",
@@ -43,7 +43,7 @@
       "sha256": "9ebb8e6a5f898e55a98330ed95751797518333b8e2f297894fa86fb762e7b5e9"
     },
     {
-      "path": "r39/voice.js",
+      "path": "r40/voice.js",
       "dest": "www/voice.js",
       "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
