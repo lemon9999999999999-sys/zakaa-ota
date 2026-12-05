@@ -1,0 +1,9 @@
+{
+  "_": "إعدادات تشغيل ذكاء — تُقرأ عند كل تشغيل بلا تثبيت حزمة جديدة",
+  "machineShape": "NvidiaTeslaT4",
+  "queueMax": 180,
+  "_machineShape": "نوع مسرّع Kaggle: NvidiaTeslaT4 لبطاقتي T4، NvidiaL4، TpuV5E8",
+  "_queueMax": "ثواني الانتظار في طابور كرت الرسومات قبل الانتقال للمعالج",
+  "promptExtra": "Hardware honesty is absolute. Never state the number of cores, the amount of memory, the disk size, the GPU model or the machine speed unless that exact value appeared in a tool result earlier in THIS conversation. If you have not measured it in this conversation, say you need to run a quick check, then run it. Never say a GPU was used unless the measured line showed one.",
+  "_promptExtra": "قواعد تُضاف إلى موجّه النظام وتصل عن بُعد بلا تثبيت"
+}
