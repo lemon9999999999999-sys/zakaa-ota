@@ -1,9 +1,9 @@
 {
-  "rev": 44,
+  "rev": 45,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r44/config.json",
+      "path": "r45/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
@@ -23,9 +23,9 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r44/glass.css",
+      "path": "r45/glass.css",
       "dest": "www/glass.css",
-      "sha256": "3ad8b105539bbaf208b1b3ceedcc923493eee30278b964bb39566b2f146159ec"
+      "sha256": "cab985974f2025e8cf9836a3944feda310b4404430891577c46e08704c7f059c"
     },
     {
       "path": "r44/index.html",
