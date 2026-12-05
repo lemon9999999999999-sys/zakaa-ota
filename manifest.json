@@ -1,21 +1,21 @@
 {
-  "rev": 49,
+  "rev": 50,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r49/config.json",
+      "path": "r50/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r49/app.js",
+      "path": "r50/app.js",
       "dest": "www/app.js",
-      "sha256": "431b067ddd6ec3d59b9d9ac322937ef784b5f1e81c7aeef374986d85897f74d5"
+      "sha256": "8b9403ecfcff99dfb221e304f85c4765f118036fd0cc03cb1a70fd5c52a95536"
     },
     {
-      "path": "r49/dark.css",
+      "path": "r50/dark.css",
       "dest": "www/dark.css",
-      "sha256": "70db3e75f17bc58ffb9e5f3c4da59af79b25478440b155aa0233878dd6927c43"
+      "sha256": "aaabb14425e2a759bc6014ad30ef1bf00d010adb99a5b591e04c05268179569d"
     },
     {
       "path": "r17/fonts/RevPixel.ttf",
@@ -23,37 +23,37 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r49/glass.css",
+      "path": "r50/glass.css",
       "dest": "www/glass.css",
-      "sha256": "2351293457273fdb0ccbe3fa18b630c34f7056d46b356614a364807f354ca4cf"
+      "sha256": "3dba890096cb2244e875987e32595b36ea9397020c31887a2ae4f36a09377727"
     },
     {
-      "path": "r49/index.html",
+      "path": "r50/index.html",
       "dest": "www/index.html",
-      "sha256": "92064a644983fe7c883b9b4049c9ab1a9a0a465e5f4db1f7d3eeee0d5ac21d01"
+      "sha256": "9ad4da3e1a876fcfcfc5dce0be30b2b9a8a8215ef15408166acf90238c455824"
     },
     {
-      "path": "r49/notebook.js",
+      "path": "r50/notebook.js",
       "dest": "www/notebook.js",
       "sha256": "c07a054fb2c5b0a82e1162a8258d115910a83f1825c269ac115b3be0bcfd8b6d"
     },
     {
-      "path": "r49/styles.css",
+      "path": "r50/styles.css",
       "dest": "www/styles.css",
-      "sha256": "eca856c25694e80eb31d42d3cc8abcf071f5a46ebf8cc32796c3d632d5499e6d"
+      "sha256": "1b287eadfa6c05b8b719b5c019cdd59e0e704c04627b3612cbec5e2387898c5e"
     },
     {
-      "path": "r49/tts.js",
+      "path": "r50/tts.js",
       "dest": "www/tts.js",
       "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r49/voice.css",
+      "path": "r50/voice.css",
       "dest": "www/voice.css",
       "sha256": "9ebb8e6a5f898e55a98330ed95751797518333b8e2f297894fa86fb762e7b5e9"
     },
     {
-      "path": "r49/voice.js",
+      "path": "r50/voice.js",
       "dest": "www/voice.js",
       "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
