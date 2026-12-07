@@ -1,19 +1,19 @@
 {
-  "rev": 51,
+  "rev": 52,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r51/config.json",
+      "path": "r52/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r51/app.js",
+      "path": "r52/app.js",
       "dest": "www/app.js",
-      "sha256": "4be1b06e5569999bbf19902df437315c9e9d38959c3a56fcb5d7277b130ad9f3"
+      "sha256": "50dfc0443ab11d407ff8f9f0c6d9c43c7adfc43360438e3c5b964b3f0ffefc94"
     },
     {
-      "path": "r51/dark.css",
+      "path": "r52/dark.css",
       "dest": "www/dark.css",
       "sha256": "f70eb64d553a31d39145bedfd83755703c0a8df5f6fc695e7327556ffbda3041"
     },
@@ -23,37 +23,37 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r51/glass.css",
+      "path": "r52/glass.css",
       "dest": "www/glass.css",
       "sha256": "c74070d56b78ba54485a8ce02dfc944eb16f5c835abfdac29a159cdbaabff2e4"
     },
     {
-      "path": "r51/index.html",
+      "path": "r52/index.html",
       "dest": "www/index.html",
-      "sha256": "87429d15e4d1bd68667aff17bec9148d9eb688dca871c3bfaf8f4b3e129e04e1"
+      "sha256": "43a4eca9344725c0ce7b85d1d1525fe246ca900b6e3e5c4a6c9616df2c5ed2a0"
     },
     {
-      "path": "r51/notebook.js",
+      "path": "r52/notebook.js",
       "dest": "www/notebook.js",
       "sha256": "c07a054fb2c5b0a82e1162a8258d115910a83f1825c269ac115b3be0bcfd8b6d"
     },
     {
-      "path": "r51/styles.css",
+      "path": "r52/styles.css",
       "dest": "www/styles.css",
-      "sha256": "b6f1d71f4332fc599dc8d49b9dbec21c0818dabecc4332377b50633fc778a41e"
+      "sha256": "d3a151caa551ea7c93261e8d614736f921e48af2235561d5eeac615bcb412e40"
     },
     {
-      "path": "r51/tts.js",
+      "path": "r52/tts.js",
       "dest": "www/tts.js",
       "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r51/voice.css",
+      "path": "r52/voice.css",
       "dest": "www/voice.css",
       "sha256": "9ebb8e6a5f898e55a98330ed95751797518333b8e2f297894fa86fb762e7b5e9"
     },
     {
-      "path": "r51/voice.js",
+      "path": "r52/voice.js",
       "dest": "www/voice.js",
       "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
