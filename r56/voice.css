@@ -1,0 +1,654 @@
+/* ============================================================================
+   voice.css — واجهة المحادثة الصوتية (طبقة كاملة فوق الشاشة)
+   voice.css — full-screen voice conversation overlay
+   وحدة مستقلة: لا تعتمد على styles.css ولا على أي ملف خارجي
+   Self-contained: no dependency on styles.css or any external asset
+   قيود WebView أندرويد 10:
+   Android 10 WebView constraints:
+     - بلا ‎:is()‎ و‎:where()‎ / no :is() or :where()
+     - بلا وحدات dvh/svh / no dvh or svh units
+     - بلا ‎gap‎ داخل flex (نستخدم الهوامش) / no gap in flex (margins instead)
+     - بلا aspect-ratio ولا تداخل CSS ولا inset ولا color-mix
+       no aspect-ratio, no CSS nesting, no inset shorthand, no color-mix
+     - backdrop-filter غير مطلوب للصحّة / backdrop-filter never required
+   كل المحدّدات مسبوقة بـ ‎#zvoice‎ حتى لا تتأثّر بإعادة الضبط العامة
+   Every selector is prefixed with #zvoice so the reset never outranks it
+   ========================================================================== */
+
+/* ------------------------------ المتغيّرات / tokens ---------------------- */
+
+#zvoice {
+  --zv-bg: #ffffff;              /* الخلفية البيضاء / white background */
+  --zv-fg: #0d0d0d;              /* النص الأساسي / primary text */
+  --zv-fg-2: #4a4a4a;            /* نص ثانوي / secondary text */
+  --zv-muted: #9a9a9a;           /* نص خافت / muted text */
+  --zv-muted-2: #c2c2c2;         /* أخفت / fainter */
+  --zv-surface: #f2f2f2;         /* سطح الأزرار / button surface */
+  --zv-surface-2: #e6e6e6;       /* سطح مضغوط / pressed surface */
+  --zv-accent: #1a5fb4;          /* اللون المميّز الوحيد / the single accent */
+}
+
+/* --------------------------- الجذر / overlay root ------------------------ */
+
+#zvoice {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9000;
+  display: block;
+  background: #ffffff;
+  color: #0d0d0d;
+  font-family: 'SF Arabic', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* الفتح/الإغلاق: تلاشٍ + تكبير بسيط ‎220ms‎ / open+close: fade + slight scale */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-transform: scale(0.965);
+  transform: scale(0.965);
+  -webkit-transition: opacity 220ms ease, -webkit-transform 220ms ease;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+#zvoice.zv-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+
+#zvoice *,
+#zvoice *:before,
+#zvoice *:after {
+  box-sizing: border-box;
+}
+
+#zvoice button {
+  font-family: inherit;
+  font-size: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* الأيقونات المتجهة / inline SVG icons */
+#zvoice .zv-ic {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+#zvoice .zv-ic-sm { width: 22px; height: 22px; stroke-width: 2; }
+
+/* ------------------------- التخطيط العام / page layout ------------------- */
+
+#zvoice .zv-sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  /* النافذة تمتدّ خلف شريط الحالة، فتُزاح الورقة بمقداره */
+  padding: var(--sat, 0px) 20px 0;
+}
+
+/* الشريط العلوي: زر التصغير فقط / top bar: minimise chevron only */
+#zvoice .zv-top {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  height: 48px;
+  margin-top: 10px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+#zvoice .zv-chevron {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-right: -9px;
+  margin-left: -9px;
+  background: transparent;
+  color: #4a4a4a;
+  -webkit-transition: background-color 140ms ease;
+  transition: background-color 140ms ease;
+}
+#zvoice .zv-chevron:active { background: #f2f2f2; }
+
+/* الوسط: الكرة + الحالة + النص / middle: orb + status + captions */
+#zvoice .zv-stage {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  /* ارتفاعات ثابتة حتى لا تقفز الكرة بين الحالات
+     fixed heights so the orb never jumps between states */
+  padding-top: 0;
+  padding-bottom: 26px;
+  min-height: 0;
+}
+
+/* ============== الشكل المنقّط والضباب / halftone blob + fog ============== */
+
+/* لوح الضباب السفلي: مثبّت بأسفل الشاشة بعرضها كاملاً، يضبط JS ارتفاعه
+   bottom fog canvas: anchored to the bottom edge, JS sets the exact height */
+#zvoice .zv-fog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 160px;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* حاوية الشكل: مربّع محاذٍ لشبكة بكسلات الجهاز، يضبط JS مقاسه وموضعه
+   blob box: device-pixel aligned square, JS sets both size and position.
+   العتبة تتمّ على بطاقة الرسوميات: طبقة نقاط بنصف شفافية فوق لوح التدرّج
+   ثم تباين عالٍ، فلا يكلّف التنقيط المعالج شيئًا
+   the halftone threshold runs on the GPU: a 50% dot layer over the tone
+   canvas plus a high contrast filter, so the CPU never pays for it */
+#zvoice .zv-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#zvoice .zv-blob-tone,
+#zvoice .zv-blob-dots {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#zvoice .zv-blob-dots { display: none; }
+
+/* مساحة لمس شفّافة بمقاس الشكل / transparent tap target the size of the blob */
+#zvoice .zv-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  z-index: 3;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* الطبقة التي تحمل النصّ والأزرار تعلو الشكل والضباب
+   the sheet that carries text and buttons sits above blob and fog */
+#zvoice .zv-sheet { z-index: 2; }
+
+/* --------------------------- الحالة / status line ------------------------ */
+
+#zvoice .zv-status {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  margin-top: 0;
+  height: 28px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: #0d0d0d;
+  text-align: center;
+}
+
+/* صف فرعي واحد بارتفاع ثابت يحمل النقاط أو سطر الخطأ، فلا يقفز التخطيط
+   one fixed-height sub row holding the dots or the error line, so nothing jumps */
+#zvoice .zv-sub {
+  position: relative;
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 300px;
+  height: 26px;
+  margin-top: 10px;
+}
+
+/* ثلاث نقاط تنبض أثناء التفكير / three pulsing dots while thinking */
+#zvoice .zv-dots {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  height: 7px;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  opacity: 0;
+  -webkit-transition: opacity 180ms ease;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+#zvoice.zv-state-thinking .zv-dots { opacity: 1; }
+#zvoice .zv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c2c2c2;
+  margin: 0 4px;              /* بديل ‎gap‎ / the gap replacement */
+  -webkit-animation: zv-dot 1.05s ease-in-out infinite;
+  animation: zv-dot 1.05s ease-in-out infinite;
+}
+#zvoice .zv-dot-2 { -webkit-animation-delay: 0.15s; animation-delay: 0.15s; }
+#zvoice .zv-dot-3 { -webkit-animation-delay: 0.3s; animation-delay: 0.3s; }
+
+/* سطر الخطأ الرمادي تحت الحالة (مساحة محجوزة) / grey error line, reserved space */
+#zvoice .zv-error {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  left: 0;
+  height: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9a9a9a;
+  text-align: center;
+  opacity: 0;
+  -webkit-transition: opacity 180ms ease;
+  transition: opacity 180ms ease;
+  overflow: hidden;
+  pointer-events: none;
+}
+#zvoice .zv-error.zv-on { opacity: 1; }
+
+/* --------------------- النص المرافق / the captions block ----------------- */
+
+#zvoice .zv-caps {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 328px;
+  margin-top: 14px;
+  height: 124px;              /* نحو أربعة أسطر، ارتفاع ثابت / 4 lines, fixed */
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  /* تلاشٍ علوي وسفلي يوحي بإمكان التمرير / top+bottom fade hinting at scroll */
+  -webkit-mask-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0, #000 15px, #000 109px, rgba(0, 0, 0, 0) 124px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 15px, #000 109px, rgba(0, 0, 0, 0) 124px);
+  -webkit-transition: opacity 180ms ease;
+  transition: opacity 180ms ease;
+}
+#zvoice .zv-caps.zv-off {
+  opacity: 0;
+  pointer-events: none;
+}
+#zvoice .zv-caps::-webkit-scrollbar { width: 0; height: 0; }
+
+#zvoice .zv-cap {
+  margin: 0 0 8px 0;          /* بديل ‎gap‎ / the gap replacement */
+  font-size: 16px;
+  line-height: 1.55;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+#zvoice .zv-cap:last-child { margin-bottom: 0; }
+#zvoice .zv-cap-user { color: #9a9a9a; }
+#zvoice .zv-cap-ai { color: #0d0d0d; }
+
+/* -------------------- الأزرار السفلية / the bottom controls -------------- */
+
+#zvoice .zv-bar {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  height: 60px;
+  margin-bottom: 40px;
+}
+
+#zvoice .zv-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin: 0 13px;             /* ‎26px‎ بين الأزرار بدل gap / 26px apart, no gap */
+  background: #f2f2f2;
+  color: #0d0d0d;
+  /* حلقة بلون الخلفية تفصل الزرّ عن الضباب الداكن تحته
+     a background-coloured ring keeps the button legible over the dark fog */
+  -webkit-box-shadow: 0 0 0 3px #ffffff;
+  box-shadow: 0 0 0 3px #ffffff;
+  -webkit-transition: background-color 140ms ease, color 140ms ease, -webkit-transform 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+#zvoice .zv-btn:active {
+  background: #e6e6e6;
+  -webkit-transform: scale(0.94);
+  transform: scale(0.94);
+}
+
+/* الحالة المفعّلة: دائرة داكنة ورمز أبيض / active: dark circle, white glyph */
+#zvoice .zv-btn.zv-active {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+#zvoice .zv-btn.zv-active:active { background: #2b2b2b; }
+
+/* زر النص مفعّل: يبقى خفيفًا حتى لا ينافس زر الإغلاق
+   captions-on stays light so it never competes with the close button */
+#zvoice .zv-btn-caps.zv-active {
+  background: #f2f2f2;
+  color: #0d0d0d;
+}
+#zvoice .zv-btn-caps.zv-active:active { background: #e6e6e6; }
+
+/* زر النص مطفأ: باهت مع شرطة مائلة / captions-off: dimmed with a slash */
+#zvoice .zv-btn-caps .zv-cc-slash { display: none; }
+#zvoice .zv-btn-caps.zv-dim { color: #a8a8a8; }
+#zvoice .zv-btn-caps.zv-dim .zv-cc-slash { display: block; }
+
+/* زر الإغلاق هو الأثقل بصريًا / the close button is the heaviest */
+#zvoice .zv-btn-close {
+  background: #0d0d0d;
+  color: #ffffff;
+  -webkit-box-shadow: 0 0 0 3px #ffffff, 0 8px 18px rgba(13, 13, 13, 0.20);
+  box-shadow: 0 0 0 3px #ffffff, 0 8px 18px rgba(13, 13, 13, 0.20);
+}
+#zvoice .zv-btn-close:active { background: #2b2b2b; }
+
+/* شرطة كتم الميكروفون تظهر عند التفعيل / the mic slash appears when muted */
+#zvoice .zv-slash { display: none; }
+#zvoice .zv-btn.zv-active .zv-slash { display: block; }
+
+/* زر CC / the CC glyph button */
+#zvoice .zv-cc-box {
+  position: relative;
+  width: 27px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.9px solid currentColor;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  font-family: -apple-system, system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+/* الشرطة المائلة فوق CC عند الإطفاء / the diagonal slash over CC when off */
+#zvoice .zv-cc-slash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  margin-left: -17px;
+  height: 1.9px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: currentColor;
+  -webkit-transform: rotate(-30deg);
+  transform: rotate(-30deg);
+}
+
+/* -------------------- الحركات / keyframes (transform + opacity) ---------- */
+
+@-webkit-keyframes zv-spin {
+  from { -webkit-transform: translateZ(0) rotate(0deg); }
+  to   { -webkit-transform: translateZ(0) rotate(360deg); }
+}
+@keyframes zv-spin {
+  from { transform: translateZ(0) rotate(0deg); }
+  to   { transform: translateZ(0) rotate(360deg); }
+}
+
+@-webkit-keyframes zv-spin-rev {
+  from { -webkit-transform: translateZ(0) rotate(360deg); }
+  to   { -webkit-transform: translateZ(0) rotate(0deg); }
+}
+@keyframes zv-spin-rev {
+  from { transform: translateZ(0) rotate(360deg); }
+  to   { transform: translateZ(0) rotate(0deg); }
+}
+
+/* تنفّس الخمول / idle breathing */
+@-webkit-keyframes zv-breathe {
+  0%, 100% { -webkit-transform: translateZ(0) scale(1); }
+  50%      { -webkit-transform: translateZ(0) scale(1.042); }
+}
+@keyframes zv-breathe {
+  0%, 100% { transform: translateZ(0) scale(1); }
+  50%      { transform: translateZ(0) scale(1.042); }
+}
+
+/* نبض التفكير المضغوط / the compact thinking pulse */
+@-webkit-keyframes zv-think {
+  0%, 100% { -webkit-transform: translateZ(0) scale(0.935); }
+  50%      { -webkit-transform: translateZ(0) scale(0.975); }
+}
+@keyframes zv-think {
+  0%, 100% { transform: translateZ(0) scale(0.935); }
+  50%      { transform: translateZ(0) scale(0.975); }
+}
+
+/* تموّج التحدّث / the speaking wobble */
+@-webkit-keyframes zv-speak {
+  0%, 100% { -webkit-transform: translateZ(0) scale(1.015); }
+  35%      { -webkit-transform: translateZ(0) scale(1.07); }
+  70%      { -webkit-transform: translateZ(0) scale(1.03); }
+}
+@keyframes zv-speak {
+  0%, 100% { transform: translateZ(0) scale(1.015); }
+  35%      { transform: translateZ(0) scale(1.07); }
+  70%      { transform: translateZ(0) scale(1.03); }
+}
+
+/* نقاط الانتظار / the waiting dots */
+@-webkit-keyframes zv-dot {
+  0%, 100% { opacity: 0.3; -webkit-transform: translateZ(0) scale(0.8); }
+  45%      { opacity: 1;   -webkit-transform: translateZ(0) scale(1.15); }
+}
+@keyframes zv-dot {
+  0%, 100% { opacity: 0.3; transform: translateZ(0) scale(0.8); }
+  45%      { opacity: 1;   transform: translateZ(0) scale(1.15); }
+}
+
+/* ------------------------ شاشات قصيرة / short screens -------------------- */
+
+@media (max-height: 720px) {
+  #zvoice .zv-stage { padding-bottom: 16px; }
+  #zvoice .zv-caps {
+    height: 88px;
+    margin-top: 12px;
+    -webkit-mask-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0, #000 12px, #000 78px, rgba(0, 0, 0, 0) 88px);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 12px, #000 78px, rgba(0, 0, 0, 0) 88px);
+  }
+  #zvoice .zv-bar { margin-bottom: 24px; }
+}
+
+@media (max-height: 580px) {
+  #zvoice .zv-stage { padding-bottom: 8px; }
+  #zvoice .zv-status { font-size: 17px; }
+  #zvoice .zv-caps {
+    height: 56px;
+    margin-top: 10px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  #zvoice .zv-bar { height: 54px; margin-bottom: 16px; }
+  #zvoice .zv-btn { width: 54px; height: 54px; margin: 0 11px; }
+}
+
+/* ------------------- تقليل الحركة / reduced motion ----------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #zvoice .zv-dot {
+    -webkit-animation: none !important;
+    animation: none !important;
+  }
+}
+
+/* كبسولة لغة التحدّث في الشريط العلوي
+   speech-language pill in the top bar */
+#zvoice .zv-lang {
+  margin-right: auto;
+  margin-left: 14px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: #f1f1f1;
+  color: #111;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#zvoice[dir="ltr"] .zv-lang {
+  margin-right: 14px;
+  margin-left: auto;
+}
+
+#zvoice .zv-lang:active { background: #e3e3e3; }
+
+/* ======================= الوضع الداكن / dark theme ======================= */
+/* أسود قاتم تمامًا، والنصوص بيضاء، والشكل والضباب يُقلبان إلى الأبيض
+   pure black canvas, white type, and both blob and fog flip to white */
+
+#zvoice.zv-dark {
+  --zv-bg: #000000;
+  --zv-fg: #ffffff;
+  --zv-fg-2: #b4b4b4;
+  --zv-muted: #8a8a8a;
+  --zv-muted-2: #4a4a4a;
+  --zv-surface: #1c1c1c;
+  --zv-surface-2: #2a2a2a;
+  background: #000000;
+  color: #ffffff;
+}
+
+/* قلب التنقيط: الخلفية البيضاء للحاوية تصير سوداء والأسود يصير أبيض
+   inverting the halftone: the white box turns black, the ink turns white */
+#zvoice.zv-dark .zv-blob { background: none; }
+
+#zvoice.zv-dark .zv-chevron { color: #b4b4b4; }
+#zvoice.zv-dark .zv-chevron:active { background: #1c1c1c; }
+
+#zvoice.zv-dark .zv-lang { background: #1c1c1c; color: #ffffff; }
+#zvoice.zv-dark .zv-lang:active { background: #2a2a2a; }
+
+#zvoice.zv-dark .zv-status { color: #ffffff; }
+#zvoice.zv-dark .zv-error { color: #8a8a8a; }
+#zvoice.zv-dark .zv-dot { background: #4a4a4a; }
+
+#zvoice.zv-dark .zv-cap-user { color: #8a8a8a; }
+#zvoice.zv-dark .zv-cap-ai { color: #ffffff; }
+
+#zvoice.zv-dark .zv-btn {
+  background: #1c1c1c;
+  color: #ffffff;
+  -webkit-box-shadow: 0 0 0 3px #000000;
+  box-shadow: 0 0 0 3px #000000;
+}
+#zvoice.zv-dark .zv-btn:active { background: #2a2a2a; }
+#zvoice.zv-dark .zv-btn.zv-active { background: #ffffff; color: #000000; }
+#zvoice.zv-dark .zv-btn.zv-active:active { background: #d8d8d8; }
+#zvoice.zv-dark .zv-btn-caps.zv-active { background: #1c1c1c; color: #ffffff; }
+#zvoice.zv-dark .zv-btn-caps.zv-active:active { background: #2a2a2a; }
+#zvoice.zv-dark .zv-btn-caps.zv-dim { color: #6e6e6e; }
+
+#zvoice.zv-dark .zv-btn-close {
+  background: #ffffff;
+  color: #000000;
+  -webkit-box-shadow: 0 0 0 3px #000000, 0 8px 18px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px #000000, 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+#zvoice.zv-dark .zv-btn-close:active { background: #d8d8d8; }
