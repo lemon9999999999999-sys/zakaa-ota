@@ -1,29 +1,29 @@
 {
-  "rev": 59,
+  "rev": 60,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r59/config.json",
+      "path": "r60/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
     {
-      "path": "r59/account.css",
+      "path": "r60/account.css",
       "dest": "www/account.css",
       "sha256": "103c24faa2d6fc06e767ec1bd98f0be40d5ed135ddb75f1059f5d8626f11abf3"
     },
     {
-      "path": "r59/account.js",
+      "path": "r60/account.js",
       "dest": "www/account.js",
-      "sha256": "bce92a51c20c6a693df8cc747289542727549e2d5dfa7e8a992349a8542b7e92"
+      "sha256": "364aa3bddcdad6a3acab6d6fe6cf8d7946f93e1ec1ca4f894944b78291fdb434"
     },
     {
-      "path": "r59/app.js",
+      "path": "r60/app.js",
       "dest": "www/app.js",
-      "sha256": "baa3d9a5ae27783bd1e4f1b2906fa1224a91bd9c8412d5083ac46e1708463033"
+      "sha256": "8ce213c7a36fb4751bd57b227b9d4874527055f5f1af13714eea4fef295d6681"
     },
     {
-      "path": "r59/dark.css",
+      "path": "r60/dark.css",
       "dest": "www/dark.css",
       "sha256": "2664a0dbe07909b0057b44ed7623b1da85f0dfd6943b87bb1d0eecc410564e2a"
     },
@@ -33,52 +33,52 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r59/glass.css",
+      "path": "r60/glass.css",
       "dest": "www/glass.css",
       "sha256": "3be6808f5260542b0f9e4275a8314aa65afc460c2a4eb0e465723068d7202553"
     },
     {
-      "path": "r59/index.html",
+      "path": "r60/index.html",
       "dest": "www/index.html",
       "sha256": "be796fe6624b55bb1b29ded276e6afc428334256359b7c82cc807561ecdb44c8"
     },
     {
-      "path": "r59/notebook.js",
+      "path": "r60/notebook.js",
       "dest": "www/notebook.js",
       "sha256": "c07a054fb2c5b0a82e1162a8258d115910a83f1825c269ac115b3be0bcfd8b6d"
     },
     {
-      "path": "r59/notify.css",
+      "path": "r60/notify.css",
       "dest": "www/notify.css",
       "sha256": "cec4c78bbf8c599afee719134c35d686e9dd918ed92075551ee8633a5bac7d11"
     },
     {
-      "path": "r59/notify.js",
+      "path": "r60/notify.js",
       "dest": "www/notify.js",
       "sha256": "2df4baf9550c55aeeaf2fdb1ff2161290fd377dcea560de93ef767a8106a614b"
     },
     {
-      "path": "r59/rev-api.js",
+      "path": "r60/rev-api.js",
       "dest": "www/rev-api.js",
       "sha256": "4e45bbfcedd1878f34aaa96ae5e25d0ff2d229f7c678b9c1d651ce36babd9a84"
     },
     {
-      "path": "r59/styles.css",
+      "path": "r60/styles.css",
       "dest": "www/styles.css",
       "sha256": "8ec20aa7686d4730c795193b17e862825b53e2d2bfbed27077567e4087739fee"
     },
     {
-      "path": "r59/tts.js",
+      "path": "r60/tts.js",
       "dest": "www/tts.js",
       "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r59/voice.css",
+      "path": "r60/voice.css",
       "dest": "www/voice.css",
       "sha256": "5c60dd40d52d00cff5367ccc59296e2d99632a51cbec9814f52e2ff645f00f76"
     },
     {
-      "path": "r59/voice.js",
+      "path": "r60/voice.js",
       "dest": "www/voice.js",
       "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
