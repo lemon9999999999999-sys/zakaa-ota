@@ -1,0 +1,781 @@
+/* ==========================================================================
+   dark.css — الوضع الداكن الكامل لتطبيق rev
+   مُولَّد آلياً من styles.css بواسطة make_dark.py — لا يُحرَّر يدوياً.
+   كل قاعدة هنا نظير لقاعدة في styles.css بألوان مقلوبة:
+   الأبيض ⇒ أسود قاتم تماماً، والنصوص والأيقونات ⇒ أبيض.
+   يُحمَّل بعد styles.css ويُفعَّل بـ html[data-theme="dark"].
+   ES5/CSS2-safe: بلا :is() ولا :where() ولا color-mix ولا تداخل.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #f8f8f8;
+  --fg-2: #b9b9b9;
+  --muted: #878787;
+  --muted-2: #626262;
+  --surface: #060606;
+  --bubble: #0a0a0a;
+  --line: #111111;
+  --line-2: #1a1a1a;
+  --hover: #0e0e0e;
+  --code-bg: #070707;
+}
+html[data-theme="dark"] .err-box {
+  border: 1px solid #3d1919;
+  background: #360b0b;
+  color: #d15757;
+}
+html[data-theme="dark"] .err-box .retry {
+  color: #f8f8f8;
+}
+html[data-theme="dark"] .body a {
+  color: #1b6ef3;
+  border-bottom: 1px solid rgba(27,110,243,.3);
+}
+html[data-theme="dark"] .composer {
+  background: #000000;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.095), 0 5px 13px rgba(0,0,0,0.190), 0 14px 30px rgba(0,0,0,0.133);
+}
+html[data-theme="dark"] .tool-btn {
+  background: #000000;
+}
+html[data-theme="dark"] .tool-btn.on {
+  background: #051b42;
+  border-color: #072353;
+  color: #296fe8;
+}
+html[data-theme="dark"] #btnMic {
+  color: #000000;
+}
+html[data-theme="dark"] .send-btn {
+  color: #000000;
+}
+html[data-theme="dark"] .composer.busy .send-btn .ic-stop {
+  fill: #000000;
+}
+html[data-theme="dark"] .scroll-down {
+  background: #000000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.152);
+}
+html[data-theme="dark"] .scrim {
+  background: rgba(255,255,255,.28);
+}
+html[data-theme="dark"] .search-box {
+  background: #111111;
+}
+html[data-theme="dark"] .sb-item:active {
+  background: #151515;
+}
+html[data-theme="dark"] .chat-row:active {
+  background: #151515;
+}
+html[data-theme="dark"] .chat-row.active {
+  background: #171717;
+}
+html[data-theme="dark"] .sb-user:active {
+  background: #151515;
+}
+html[data-theme="dark"] .avatar {
+  color: #000000;
+}
+html[data-theme="dark"] .sheet-scrim {
+  background: rgba(255,255,255,.3);
+}
+html[data-theme="dark"] .sheet {
+  background: #000000;
+  box-shadow: 0 -6px 30px rgba(0,0,0,0.190);
+}
+html[data-theme="dark"] .sheet-grip {
+  background: #202020;
+}
+html[data-theme="dark"] .logo-a {
+  background: #342b1c;
+  color: #f68632;
+}
+html[data-theme="dark"] .logo-n {
+  background: #203c13;
+  color: #87dd4b;
+}
+html[data-theme="dark"] .logo-f {
+  background: #0e0e0e;
+  color: #b9b9b9;
+}
+html[data-theme="dark"] .popmenu {
+  background: #000000;
+  box-shadow: 0 6px 26px rgba(0,0,0,0.304);
+}
+html[data-theme="dark"] .popmenu button.danger {
+  color: #d94040;
+}
+html[data-theme="dark"] .mini-switch {
+  background: #212124;
+}
+html[data-theme="dark"] .mini-switch i {
+  background: #000000;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.342), 0 1px 1px rgba(0,0,0,0.152);
+}
+html[data-theme="dark"] .set-row.danger .t1, html[data-theme="dark"] .set-row.danger .ic {
+  color: #d94040;
+}
+html[data-theme="dark"] .switch {
+  background: #232323;
+}
+html[data-theme="dark"] .switch i {
+  background: #000000;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.380);
+}
+html[data-theme="dark"] .seg button.on {
+  background: #000000;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.152);
+}
+html[data-theme="dark"] .about .alogo {
+  color: #000000;
+}
+html[data-theme="dark"] .toast {
+  background: #f8f8f8;
+  color: #000000;
+}
+html[data-theme="dark"] .dlg-scrim {
+  background: rgba(255,255,255,.32);
+}
+html[data-theme="dark"] .dlg {
+  background: #000000;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.380);
+}
+html[data-theme="dark"] .dlg-row .ok {
+  color: #000000;
+}
+html[data-theme="dark"] .dlg-row .ok.danger {
+  background: #d94040;
+}
+html[data-theme="dark"] .att-file {
+  background: #000000;
+}
+html[data-theme="dark"] .att-file .fic {
+  background: #f8f8f8;
+  color: #000000;
+}
+html[data-theme="dark"] .att-x {
+  background: rgba(248,248,248,.72);
+  color: #000000;
+}
+html[data-theme="dark"] .msg-atts .mf {
+  background: #000000;
+}
+html[data-theme="dark"] .msg-atts .mf .fic {
+  background: #f8f8f8;
+  color: #000000;
+}
+html[data-theme="dark"] .vision-warn {
+  background: #412c05;
+  border: 1px solid #e7ca92;
+  color: #d7a951;
+}
+html[data-theme="dark"] .vision-warn button {
+  color: #f8f8f8;
+}
+html[data-theme="dark"] .vbadge {
+  background: #05163f;
+  color: #557cd3;
+}
+html[data-theme="dark"] .lb-close {
+  background: rgba(0,0,0,.14);
+  color: #000000;
+}
+html[data-theme="dark"] .lb-cap {
+  color: #242424;
+}
+html[data-theme="dark"] .act-ico {
+  background: #000000;
+}
+html[data-theme="dark"] .act-ico.pdf {
+  background: #3f0606;
+  border-color: #480e0e;
+  color: #d65548;
+}
+html[data-theme="dark"] .act-ico.doc {
+  background: #0a203e;
+  border-color: #0a254c;
+  color: #4488e4;
+}
+html[data-theme="dark"] .act-ico.xls {
+  background: #153722;
+  border-color: #1c442b;
+  color: #52d68a;
+}
+html[data-theme="dark"] .act-ico.img {
+  background: #250c3a;
+  border-color: #2c1145;
+  color: #975bc9;
+}
+html[data-theme="dark"] .act-ico.vid {
+  background: #422005;
+  border-color: #542a07;
+  color: #e3792b;
+}
+html[data-theme="dark"] .act-ico.txt {
+  background: #0d0d0d;
+  border-color: #2a2a2a;
+  color: #cccccc;
+}
+html[data-theme="dark"] .act.run::after {
+  background: linear-gradient(90deg, rgba(248,248,248,0), rgba(248,248,248,.5), rgba(248,248,248,0));
+}
+html[data-theme="dark"] .act-src .fav {
+  color: #000000;
+}
+html[data-theme="dark"] .imggrid .gi.more::after {
+  background: rgba(255,255,255,.52);
+  color: #000000;
+}
+html[data-theme="dark"] .filecard {
+  background: #000000;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.076);
+}
+html[data-theme="dark"] .fc-ico.pdf {
+  background: #3f0606;
+  color: #d65548;
+}
+html[data-theme="dark"] .fc-ico.doc {
+  background: #0a203e;
+  color: #4488e4;
+}
+html[data-theme="dark"] .fc-ico.xls {
+  background: #153722;
+  color: #52d68a;
+}
+html[data-theme="dark"] .fc-ico.ppt {
+  background: #411905;
+  color: #e36c2b;
+}
+html[data-theme="dark"] .fc-ico.zip {
+  background: #372e17;
+  color: #d9b44f;
+}
+html[data-theme="dark"] .fc-ico.txt {
+  background: #0d0d0d;
+  color: #cccccc;
+}
+html[data-theme="dark"] .fc-ico.img {
+  background: #250c3a;
+  color: #975bc9;
+}
+html[data-theme="dark"] .file-body {
+  background: #0c0c0c;
+}
+html[data-theme="dark"] .fp-page {
+  background: #000000;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.266);
+}
+html[data-theme="dark"] .fp-text {
+  background: #000000;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.190);
+}
+html[data-theme="dark"] .fp-tbl {
+  background: #000000;
+}
+html[data-theme="dark"] .shot {
+  border: 1px solid #2a2a2a;
+  background: #000000;
+}
+html[data-theme="dark"] .shot-cap {
+  border-bottom: 1px solid #2a2a2a;
+  background: #050505;
+  color: #b9b9b9;
+}
+html[data-theme="dark"] .shot-img {
+  background: #000000;
+}
+html[data-theme="dark"] .act-ico.brw {
+  background: #05133f;
+  color: #7a73eb;
+}
+html[data-theme="dark"] .act-ico.warn {
+  background: #462606;
+  color: #f19b36;
+}
+html[data-theme="dark"] .conn-warn {
+  background: #402a05;
+  border: 1px solid #e8c791;
+  color: #d6a852;
+}
+html[data-theme="dark"] .conn-warn button {
+  background: #ffffff;
+  color: #000000;
+}
+html[data-theme="dark"] .conn-logo {
+  background: #09090a;
+}
+html[data-theme="dark"] .conn-ini {
+  color: #9c9c9e;
+}
+html[data-theme="dark"] .conn-pill {
+  background: #ffffff;
+  color: #000000;
+}
+html[data-theme="dark"] .conn-done {
+  color: #4cdc75;
+}
+html[data-theme="dark"] .task-add {
+  border: 1px dashed #3e3e42;
+  background: #050505;
+}
+html[data-theme="dark"] .tsave {
+  background: #ffffff;
+  color: #000000;
+}
+html[data-theme="dark"] .tsave.ghost {
+  background: #09090a;
+}
+html[data-theme="dark"] .act-ico.trm {
+  background: #eff0f0;
+  color: #000000;
+}
+html[data-theme="dark"] .act-ico.clk {
+  background: #05133f;
+  color: #7a73eb;
+}
+html[data-theme="dark"] .act-ico.app {
+  background: #000000;
+}
+html[data-theme="dark"] .act-ini {
+  color: #b9b9b9;
+}
+html[data-theme="dark"] .soft-note {
+  color: #848487;
+}
+html[data-theme="dark"] .soft-note .retry {
+  color: #fafafa;
+}
+html[data-theme="dark"] .plan-card {
+  background: #000000;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.085);
+}
+html[data-theme="dark"] .plan-head {
+  color: #f6f6f6;
+}
+html[data-theme="dark"] .plan-head svg {
+  color: #818489;
+}
+html[data-theme="dark"] .plan-n {
+  color: #818489;
+}
+html[data-theme="dark"] .plan-step svg {
+  color: #37f180;
+}
+html[data-theme="dark"] .pdot {
+  border: 1.6px solid #3d3f43;
+}
+html[data-theme="dark"] .plan-step.ok > span {
+  color: #a3a5a8;
+}
+html[data-theme="dark"] .plan-step.now > span {
+  color: #f6f6f6;
+}
+html[data-theme="dark"] .plan-step.wait > span {
+  color: #72767a;
+}
+html[data-theme="dark"] .plan-step.now .pdot {
+  border-color: #f6f6f6;
+}
+html[data-theme="dark"] .plan-card.done .plan-head svg {
+  color: #37f180;
+}
+html[data-theme="dark"] .plan-live {
+  color: #a3a5a8;
+}
+html[data-theme="dark"] .pbar {
+  background: #44474c;
+}
+html[data-theme="dark"] .gendots {
+  background-image: radial-gradient(circle, rgba(255,255,255,.42) 1.5px, transparent 1.6px);
+  -webkit-mask-image: radial-gradient(ellipse at center,
+      rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 78%);
+  mask-image: radial-gradient(ellipse at center,
+      rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 45%, rgba(255,255,255,0) 78%);
+}
+html[data-theme="dark"] .mem-row {
+  background: #070707;
+}
+html[data-theme="dark"] .mem-row .mdel:active {
+  background: #171717;
+}
+html[data-theme="dark"] .fold-new:active {
+  background: #171717;
+}
+html[data-theme="dark"] .fold-row:active {
+  background: #151515;
+}
+html[data-theme="dark"] .fold-row .fic {
+  color: #b9b9b9;
+}
+html[data-theme="dark"] .fold-back:active {
+  background: #151515;
+}
+html[data-theme="dark"] .opt.danger .t1, html[data-theme="dark"] .opt.danger .ic {
+  color: #d94040;
+}
+html[data-theme="dark"] .wg {
+  background: #000000;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.076);
+}
+html[data-theme="dark"] .wg-dots i {
+  background: #151515;
+}
+html[data-theme="dark"] .wg-li, html[data-theme="dark"] .wg-tli {
+  border-bottom: 1px solid #2a2a2a;
+}
+html[data-theme="dark"] .wg-tld {
+  color: #000000;
+}
+html[data-theme="dark"] .wg-cmp-r {
+  border-bottom: 1px solid #2a2a2a;
+}
+html[data-theme="dark"] .wg-dnum.on {
+  color: #000000;
+}
+html[data-theme="dark"] .wg-qz-bar i {
+  background: #111111;
+}
+html[data-theme="dark"] .wg-ch {
+  background: #000000;
+}
+html[data-theme="dark"] .wg-ch.ok {
+  color: #000000;
+}
+html[data-theme="dark"] .wg-btn {
+  color: #000000;
+}
+html[data-theme="dark"] .wg-text {
+  color: #e9e9e9;
+}
+html[data-theme="dark"] .wg-row.now .wg-k, html[data-theme="dark"] .wg-row.now .wg-v {
+  color: #ffffff;
+}
+html[data-theme="dark"] .wg-bar-k {
+  color: #ababab;
+}
+html[data-theme="dark"] .wg-bar-t {
+  background: #0e0e0e;
+}
+html[data-theme="dark"] .wg-bar-t i {
+  background: #f6f6f6;
+}
+html[data-theme="dark"] .wg-bar-v {
+  color: #f6f6f6;
+}
+html[data-theme="dark"] .wg-fx {
+  color: #ffffff;
+}
+html[data-theme="dark"] .wg-k.sym {
+  color: #f6f6f6;
+}
+html[data-theme="dark"] .wg-v.soft {
+  color: #ababab;
+}
+html[data-theme="dark"] .wg-pron {
+  color: #8c8c8c;
+}
+html[data-theme="dark"] .wg-mean {
+  color: #ffffff;
+}
+html[data-theme="dark"] .wg-steps {
+  border-top: 1px solid #2a2a2a;
+}
+html[data-theme="dark"] .wg-sn {
+  background: #f6f6f6;
+  color: #000000;
+}
+html[data-theme="dark"] .wg-sx {
+  color: #e9e9e9;
+}
+html[data-theme="dark"] .wg-asp-k {
+  color: #ababab;
+}
+html[data-theme="dark"] .wg-asp-d i {
+  background: #343434;
+}
+html[data-theme="dark"] .wg-asp-d i.on {
+  background: #f6f6f6;
+}
+html[data-theme="dark"] .wg-asp-v {
+  color: #f6f6f6;
+}
+html[data-theme="dark"] .wg-flash {
+  border: 1px solid #2a2a2a;
+  background: #050505;
+}
+html[data-theme="dark"] .wg-flash.open {
+  background: #000000;
+  border-color: #f6f6f6;
+}
+html[data-theme="dark"] .wg-fl-q {
+  color: #ffffff;
+}
+html[data-theme="dark"] .wg-fl-a {
+  border-top: 1px solid #2a2a2a;
+  color: #e9e9e9;
+}
+html[data-theme="dark"] .wg-fl-hint {
+  color: #767676;
+}
+html[data-theme="dark"] .wg-sc-t {
+  background: #111111;
+}
+html[data-theme="dark"] .wg-sc-t > i {
+  background: #f6f6f6;
+}
+html[data-theme="dark"] .wg-sc-l > b {
+  color: #7c7c7c;
+}
+html[data-theme="dark"] .nb-sw::after {
+  background: #000000;
+}
+html[data-theme="dark"] .nb-danger {
+  color: #e15950;
+}
+html[data-theme="dark"] .nb-ask textarea {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.095);
+}
+html[data-theme="dark"] .nb-mind-top .nb-mt-n {
+  color: #c7c7c7;
+}
+html[data-theme="dark"] .nb-qop.right {
+  border-color: #4cdc75;
+  background: rgba(76,220,117,.07);
+}
+html[data-theme="dark"] .nb-qop.right .nb-qop-k {
+  border-color: #4cdc75;
+  color: #4cdc75;
+}
+html[data-theme="dark"] .nb-qop.wrong {
+  border-color: #e15950;
+  background: rgba(225,89,80,.06);
+}
+html[data-theme="dark"] .nb-qop.wrong .nb-qop-k {
+  border-color: #e15950;
+  color: #e15950;
+}
+html[data-theme="dark"] .nb-qwhy b {
+  color: #e15950;
+}
+html[data-theme="dark"] .nb-qwhy.ok b {
+  color: #4cdc75;
+}
+html[data-theme="dark"] .nb-pod-err {
+  color: #e15950;
+}
+
+
+/* ==========================================================================
+   تجاوزات يدوية تُلحَق بنهاية dark.css
+   تضبط اللوحة النهائية بعد القلب الآلي: الخلفية أسود قاتم تماماً،
+   والنصوص بيضاء، مع رفع طفيف للأسطح والفواصل حتى تبقى البنية مقروءة.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg: #000000;          /* أسود قاتم تماماً كما طُلب */
+  --fg: #ffffff;          /* النصوص بيضاء */
+  --fg-2: #c6c6c6;
+  --muted: #9b9b9b;
+  --muted-2: #6f6f6f;
+  --surface: #0b0b0b;     /* سطح مرتفع قليلاً عن الخلفية */
+  --bubble: #1e1e1e;      /* فقاعة المستخدم تُرى بوضوح فوق الأسود */
+  --line: #262626;        /* فاصل محسوس بلا ضجيج */
+  --line-2: #303030;
+  --hover: #151515;
+  --code-bg: #0d0d0d;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* شريط التمرير الرفيع */
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+}
+
+/* تحديد النص */
+html[data-theme="dark"] ::selection {
+  background: #3a3a3a;
+  color: #ffffff;
+}
+
+/* حقول الإدخال: نص أبيض ومؤشّر أبيض */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea {
+  color: #ffffff;
+  caret-color: #ffffff;
+}
+html[data-theme="dark"] input::-webkit-input-placeholder,
+html[data-theme="dark"] textarea::-webkit-input-placeholder {
+  color: #6f6f6f;
+}
+
+/* كبسولة الإدخال: بيضاء في الفاتح ⇒ رمادية داكنة في الداكن مع حدّ خفيف */
+html[data-theme="dark"] .composer-pill,
+html[data-theme="dark"] .comp-pill,
+html[data-theme="dark"] .composer .pill {
+  background: #1a1a1a;
+  border: 1px solid #2b2b2b;
+  box-shadow: none;
+}
+
+/* الصور ومعاينات الملفات تبقى بألوانها الحقيقية */
+html[data-theme="dark"] img,
+html[data-theme="dark"] video,
+html[data-theme="dark"] canvas {
+  -webkit-filter: none;
+  filter: none;
+}
+
+/* مفتاح التبديل: المسار رمادي داكن والمقبض رمادي فاتح، وعند التفعيل
+   ينقلب فيصير المسار أبيض والمقبض أسود — نظير دقيق لحالة الوضع الفاتح. */
+html[data-theme="dark"] .switch {
+  background: #2b2b2b;
+}
+html[data-theme="dark"] .switch i {
+  background: #8a8a8a;
+  box-shadow: none;
+}
+html[data-theme="dark"] .switch.on {
+  background: #ffffff;
+}
+html[data-theme="dark"] .switch.on i {
+  background: #000000;
+}
+
+/* الشريحة المختارة: رمادي مرتفع واضح فوق الأسود بدل الأبيض الحادّ */
+html[data-theme="dark"] .seg {
+  background: #0d0d0d;
+  border: 1px solid #202020;
+}
+html[data-theme="dark"] .seg button.on {
+  background: #262626;
+  color: #ffffff;
+  box-shadow: none;
+}
+html[data-theme="dark"] .seg button {
+  color: #9a9a9a;
+}
+
+/* ==========================================================================
+   ارتفاعات الأسطح في الوضع الداكن
+   الخلفية أسود قاتم تماماً، لذا كل سطح كان أبيض في الوضع الفاتح يحتاج
+   رمادياً مرتفعاً ليُرى — الظلال لا تظهر فوق الأسود.
+   ========================================================================== */
+
+/* كبسولة الإدخال: السطح الأبرز في الشاشة */
+html[data-theme="dark"] .composer {
+  background: #1c1c1c;
+  box-shadow: none;
+}
+
+/* الأوراق المنبثقة والقوائم والحوارات */
+html[data-theme="dark"] .sheet {
+  background: #161616;
+}
+html[data-theme="dark"] .popmenu {
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 6px 26px rgba(0,0,0,.6);
+}
+html[data-theme="dark"] .dlg {
+  background: #1c1c1c;
+  box-shadow: 0 10px 40px rgba(0,0,0,.7);
+}
+
+/* زر النزول وأزرار الأدوات */
+html[data-theme="dark"] .scroll-down {
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  box-shadow: none;
+}
+html[data-theme="dark"] .tool-btn {
+  background: #161616;
+}
+
+/* بطاقات المرفقات والملفات واللقطات */
+html[data-theme="dark"] .att-file,
+html[data-theme="dark"] .msg-atts .mf,
+html[data-theme="dark"] .filecard {
+  background: #151515;
+  box-shadow: none;
+}
+html[data-theme="dark"] .shot,
+html[data-theme="dark"] .shot-img {
+  background: #121212;
+}
+
+/* أيقونة الإجراء الصغيرة بجانب كل خطوة */
+html[data-theme="dark"] .act-ico,
+html[data-theme="dark"] .act-ico.app {
+  background: #1a1a1a;
+  border: 1px solid #2d2d2d;
+}
+
+/* بطاقة خطّة العمل وبطاقات الويدجيت */
+html[data-theme="dark"] .plan-card,
+html[data-theme="dark"] .wg,
+html[data-theme="dark"] .wg-ch {
+  background: #121212;
+  box-shadow: none;
+}
+html[data-theme="dark"] .wg-flash.open {
+  background: #1a1a1a;
+}
+
+/* صفحة معاينة الملف: «الورقة» تصير رمادياً داكناً بنصّ أبيض */
+html[data-theme="dark"] .fp-page,
+html[data-theme="dark"] .fp-text,
+html[data-theme="dark"] .fp-tbl {
+  background: #111111;
+  color: #f0f0f0;
+}
+
+/* المبدّل الصغير داخل البطاقات */
+html[data-theme="dark"] .mini-switch {
+  background: #2b2b2b;
+}
+html[data-theme="dark"] .mini-switch i {
+  background: #8a8a8a;
+}
+html[data-theme="dark"] .mini-switch.on {
+  background: #ffffff;
+}
+html[data-theme="dark"] .mini-switch.on i {
+  background: #000000;
+}
+
+/* ==========================================================================
+   معايرة لوحة الوضع الداكن
+   القلب الآلي يعطي رماديات شديدة القتامة لا تُرى فوق الأسود القاتم،
+   فنثبّت هنا القيم النهائية: الخلفية أسود تامّ، والنصّ أبيض، وبقيّة
+   الدرجات مرفوعة بما يكفي لتبقى الفواصل والفقاعات ظاهرة.
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #f5f5f5;
+  --fg-2: #c4c4c4;
+  --muted: #909090;
+  --muted-2: #6b6b6b;
+  --surface: #0f0f0f;
+  --bubble: #1f1f1f;
+  --line: #272727;
+  --line-2: #343434;
+  --hover: #1c1c1c;
+  --code-bg: #161616;
+}
+
+/* صندوق البحث في القائمة الجانبية: رمادي مرتفع ليُرى فوق الأسود */
+html[data-theme="dark"] .search-box {
+  background: #1b1b1b;
+}
+
+/* نقاط تقدّم بطاقة الاختبار: رمادي واضح فوق سطح البطاقة الداكن */
+html[data-theme="dark"] .wg-dots i {
+  background: #3a3a3a;
+}
