@@ -1,9 +1,9 @@
 {
-  "rev": 61,
+  "rev": 62,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r61/config.json",
+      "path": "r62/config.json",
       "dest": "config.json",
       "sha256": "c8580b7c219091b836c4b664d457ff422ea9b97ee16a30a5bc91f03266e80321"
     },
@@ -18,9 +18,9 @@
       "sha256": "364aa3bddcdad6a3acab6d6fe6cf8d7946f93e1ec1ca4f894944b78291fdb434"
     },
     {
-      "path": "r61/app.js",
+      "path": "r62/app.js",
       "dest": "www/app.js",
-      "sha256": "e3fea7894ec82d19e36aa1e78a487fb2b1639ca3b420e7cff8e8fec8ed3cc9a9"
+      "sha256": "4c0a3822051832224dd26e000801dd2db905f97609d9db12c22b22568e103e07"
     },
     {
       "path": "r61/dark.css",
