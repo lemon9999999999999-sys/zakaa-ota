@@ -1,0 +1,517 @@
+/* account.css — شاشة الحساب (تصميم أ)، شريط الرصيد، شارة التوثيق،
+   وطبقة الإشعارات. ES5-friendly CSS: بلا :is وبلا gap في flex
+   وبلا inset المختصرة، ليعمل على ويب‑ڤيو أندرويد 10. */
+
+/* ------------------------------------------------ طبقة شاشة الحساب */
+
+#authLayer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: var(--bg, #fff);
+  color: var(--fg, #0d0d0d);
+  display: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#authLayer.on { display: block; }
+
+.auth-wrap {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--sat, 0px) + 28px) 24px calc(var(--sab, 0px) + 24px);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.auth-top {
+  text-align: center;
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+
+.auth-logo {
+  font-family: 'Rev Pixel', monospace;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--fg, #0d0d0d);
+  display: inline-block;
+}
+
+.auth-title {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 22px 0 6px;
+  letter-spacing: -0.2px;
+}
+
+.auth-sub {
+  font-size: 14.5px;
+  color: var(--fg-2, #5d5d5d);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 0 auto;
+  flex: 1 0 auto;
+}
+
+.auth-field { margin-bottom: 12px; position: relative; }
+
+.auth-label {
+  display: block;
+  font-size: 13px;
+  color: var(--fg-2, #5d5d5d);
+  margin: 0 2px 6px;
+}
+
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 15px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--fg, #0d0d0d);
+  background: var(--bg, #fff);
+  border: 1px solid var(--line, #ececec);
+  border-radius: 12px;
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--fg, #0d0d0d);
+  box-shadow: 0 0 0 3px rgba(13, 13, 13, .06);
+}
+
+.auth-input.bad { border-color: #d93025; }
+.auth-input.good { border-color: #1f9254; }
+
+.auth-input::-webkit-input-placeholder { color: var(--muted, #8f8f8f); }
+
+.auth-user-wrap { position: relative; }
+
+.auth-at {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  height: 52px;
+  line-height: 52px;
+  font-size: 16px;
+  color: var(--muted, #8f8f8f);
+  pointer-events: none;
+}
+
+.auth-user-wrap .auth-input { padding-left: 30px; direction: ltr; }
+
+.auth-hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 6px 3px 0;
+  color: var(--muted, #8f8f8f);
+  min-height: 16px;
+}
+
+.auth-hint.bad { color: #d93025; }
+.auth-hint.good { color: #1f9254; }
+
+.auth-row3 {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.auth-row3 > div {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin-left: 8px;
+}
+
+.auth-row3 > div:last-child { margin-left: 0; }
+
+.auth-select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 15.5px;
+  color: var(--fg, #0d0d0d);
+  background: var(--bg, #fff);
+  border: 1px solid var(--line, #ececec);
+  border-radius: 12px;
+  outline: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238f8f8f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  background-size: 12px 8px;
+}
+
+.auth-btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--fg, #0d0d0d);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  transition: opacity .15s ease, transform .1s ease;
+}
+
+.auth-btn:active { transform: scale(.985); }
+.auth-btn[disabled] { opacity: .45; }
+
+.auth-btn.ghost {
+  color: var(--fg, #0d0d0d);
+  background: transparent;
+  border: 1px solid var(--line, #ececec);
+}
+
+.auth-swap {
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--fg-2, #5d5d5d);
+  margin-top: 18px;
+}
+
+.auth-swap b {
+  color: var(--fg, #0d0d0d);
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line, #ececec);
+  padding-bottom: 1px;
+}
+
+.auth-sep {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 18px 0;
+  color: var(--muted, #8f8f8f);
+  font-size: 12.5px;
+}
+
+.auth-sep span { padding: 0 10px; }
+
+.auth-sep i {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  height: 1px;
+  background: var(--line, #ececec);
+}
+
+.auth-err {
+  margin: 10px 0 0;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(217, 48, 37, .08);
+  color: #c5221f;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: none;
+}
+
+.auth-err.on { display: block; }
+
+.auth-foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted, #8f8f8f);
+  padding-top: 20px;
+  line-height: 1.7;
+}
+
+/* بطاقة «لديك حساب على هذا الجهاز» */
+.auth-known {
+  max-width: 420px;
+  margin: 0 auto 16px;
+  padding: 13px 14px;
+  border: 1px solid var(--line, #ececec);
+  border-radius: 14px;
+  background: rgba(13, 13, 13, .02);
+}
+
+.auth-known h4 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.auth-known .row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+.auth-known .av {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fg, #0d0d0d);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 32px;
+  margin-left: 10px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.auth-known .nm { font-size: 14px; }
+.auth-known .us { font-size: 12px; color: var(--muted, #8f8f8f); }
+
+/* شاشة الترحيب بعد إنشاء الحساب */
+.auth-done {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.auth-uid {
+  display: inline-block;
+  margin: 14px 0 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--line, #ececec);
+  font-family: 'Rev Pixel', monospace;
+  font-size: 17px;
+  letter-spacing: 1px;
+  direction: ltr;
+}
+
+/* ------------------------------------------------ شارة التوثيق */
+
+.verif-badge {
+  display: inline-block;
+  vertical-align: -2px;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.verif-badge svg { display: block; width: 100%; height: 100%; }
+.verif-badge .vb-star { fill: var(--fg, #0d0d0d); }
+.verif-badge .vb-tick { stroke: var(--bg, #fff); fill: none; }
+
+/* ------------------------------------------------ شريط الرصيد */
+
+.credit-card {
+  margin: 4px 10px 10px;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--line, #ececec);
+  border-radius: 14px;
+  background: rgba(13, 13, 13, .02);
+  cursor: pointer;
+}
+
+.credit-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.credit-head .t {
+  font-size: 12.5px;
+  color: var(--fg-2, #5d5d5d);
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+}
+
+.credit-head .v {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.credit-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line, #ececec);
+  overflow: hidden;
+}
+
+.credit-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--fg, #0d0d0d);
+  transition: width .5s cubic-bezier(.22, .61, .36, 1);
+}
+
+.credit-fill.low { background: #e8a33d; }
+.credit-fill.out { background: #d93025; }
+
+.credit-sub {
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: var(--muted, #8f8f8f);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.credit-sub .r {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+}
+
+/* ------------------------------------------------ قسم التوثيق في الإعدادات */
+
+.vf-hero {
+  text-align: center;
+  padding: 18px 14px 16px;
+  border: 1px solid var(--line, #ececec);
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.vf-hero .big {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+}
+
+.vf-hero h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+
+.vf-hero p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--fg-2, #5d5d5d);
+}
+
+.vf-perk {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line, #ececec);
+}
+
+.vf-perk:last-child { border-bottom: 0; }
+
+.vf-perk .ic {
+  width: 26px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--fg, #0d0d0d);
+  padding-top: 1px;
+}
+
+.vf-perk .tx { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.vf-perk .tx b { display: block; font-size: 14px; font-weight: 600; }
+
+.vf-perk .tx span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--fg-2, #5d5d5d);
+  line-height: 1.55;
+  margin-top: 2px;
+}
+
+.vf-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 108px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fg, #0d0d0d);
+  background: var(--bg, #fff);
+  border: 1px solid var(--line, #ececec);
+  border-radius: 14px;
+  outline: none;
+  resize: none;
+  -webkit-appearance: none;
+}
+
+.vf-textarea:focus { border-color: var(--fg, #0d0d0d); }
+
+.vf-state {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.vf-state.pending { background: rgba(232, 163, 61, .12); color: #a66a12; }
+.vf-state.rejected { background: rgba(217, 48, 37, .09); color: #c5221f; }
+.vf-state.approved { background: rgba(31, 146, 84, .1); color: #10794a; }
+
+/* ------------------------------------------------ الوضع الداكن */
+
+html[data-theme="dark"] .auth-known,
+html[data-theme="dark"] .credit-card {
+  background: rgba(255, 255, 255, .04);
+}
+
+html[data-theme="dark"] .auth-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .auth-btn {
+  color: #0d0d0d;
+  background: #fff;
+}
+
+html[data-theme="dark"] .auth-btn.ghost {
+  color: #fff;
+  background: transparent;
+}
+
+html[data-theme="dark"] .auth-err {
+  background: rgba(255, 108, 98, .12);
+  color: #ff8178;
+}
+
+html[data-theme="dark"] .verif-badge .vb-star { fill: #fff; }
+html[data-theme="dark"] .verif-badge .vb-tick { stroke: #000; }
+html[data-theme="dark"] .credit-fill { background: #fff; }
+html[data-theme="dark"] .credit-track { background: rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .auth-known .av { background: #fff; color: #000; }
+html[data-theme="dark"] .vf-perk .ic { color: #fff; }
