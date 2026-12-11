@@ -1,0 +1,603 @@
+/* ==========================================================================
+   rev — Liquid Glass
+   مادة زجاجية على نهج Apple iOS 26، مبنية على مواصفة HIG وجلسة WWDC25-219.
+   تُطبَّق على طبقة التنقّل العائمة فقط: الأشرطة والكبسولات والقوائم والأوراق.
+   صنف glass يوضع على عنصر html نفسه، لذلك محدّدات الوضع الداكن تُكتب
+   html[data-theme="dark"].glass بلا مسافة.
+   كل القواعد متوافقة مع Chromium 76 (WebView أندرويد 10): بلا :is() ولا inset
+   المختصرة ولا mask بلا بادئة ولا color-mix ولا linear() ولا gap في flex.
+   ========================================================================== */
+
+:root {
+  /* الطبقة الأساسية */
+  --g-blur: 20px;
+  --g-blur-sm: 14px;
+  --g-blur-lg: 30px;
+  --g-sat: 240%;
+  --g-bright: 1.15;
+
+  /* الشريط العلوي وصندوق الكتابة يجلسان فوق مرآة مموّهة ترسمها الواجهة
+     بنفسها، فتبقى تعبئتهما شفافة على كل جهاز بلا استثناء: هذا ما يجعل
+     لون ما خلفهما ينعكس فيهما بدل بياض مصمت.
+     الأسطح الكبيرة (قوائم وأوراق) لا مرآة لها، فتبقى صلبة ما لم تتوفّر
+     ضبابية حقيقية. */
+  --g-fill-sm: rgba(255,255,255,.42);
+  --g-fill: rgba(255,255,255,.50);
+  --g-fill-lg: rgba(255,255,255,.98);
+
+  /* المرآة */
+  --g-mir-blur: 14px;
+  --g-mir-sat: 215%;
+  --g-mir-bright: 1.05;
+  /* صبغة رقيقة فوق النسخة المموّهة: تُخفت أثر النصّ المارّ خلف الزجاج
+     حتى لا يُقرأ، وتُبقي اللون ظاهراً تحتها. */
+  --g-mir-tint: rgba(255,255,255,.26);
+  /* ستار شريط الحالة: ساعة النظام وأيقوناته تُرسم فوق التطبيق بلون ثابت،
+     فنضمن تحتها أرضية فاتحة كافية مهما مرّت صورة داكنة. */
+  --g-veil: rgba(255,255,255,.62);
+  --g-veil-0: rgba(255,255,255,0);
+
+  /* الحواف: ضوء من الأعلى وظلّ رفيع من الأسفل وحلقة محيطة */
+  --g-top: rgba(255,255,255,1);
+  --g-bot: rgba(255,255,255,.42);
+  --g-ring: rgba(0,0,0,.11);
+  --g-edge: rgba(0,0,0,.10);
+
+  /* البريق */
+  --g-spec: rgba(255,255,255,.72);
+  --g-spec-2: rgba(255,255,255,.14);
+  --g-glow: rgba(255,255,255,.85);
+
+  /* الظلال */
+  --g-sh-sm: 0 5px 16px rgba(16,20,32,.19);
+  --g-sh: 0 10px 30px rgba(16,20,32,.20), 0 1px 3px rgba(16,20,32,.12);
+  --g-sh-lg: 0 20px 60px rgba(16,20,32,.26), 0 2px 8px rgba(16,20,32,.12);
+
+  /* الحركة: انكماش حاد ثم ارتداد مرن */
+  --g-press: cubic-bezier(.30,0,.20,1);
+  --g-rel: cubic-bezier(.34,1.46,.46,1);
+
+  /* نقطة اللمس لوهج الضغط */
+  --g-x: 50%;
+  --g-y: 50%;
+}
+
+html[data-theme="dark"] {
+  --g-bright: 1;
+  --g-fill-sm: rgba(26,26,30,.50);
+  --g-fill: rgba(22,22,26,.56);
+  --g-fill-lg: rgba(26,26,30,.98);
+  /* المادة الداكنة تخفت ما خلفها كما تفعل iOS: اللون يبقى ظاهراً لكن
+     منخفض الإضاءة، فيبقى النصّ الأبيض فوقها مقروءاً في كل الحالات. */
+  --g-mir-bright: .60;
+  --g-mir-sat: 190%;
+  --g-mir-tint: rgba(0,0,0,.30);
+  --g-veil: rgba(0,0,0,.66);
+  --g-veil-0: rgba(0,0,0,0);
+  --g-top: rgba(255,255,255,.30);
+  --g-bot: rgba(255,255,255,.07);
+  --g-ring: rgba(255,255,255,.11);
+  --g-edge: rgba(0,0,0,.45);
+  --g-spec: rgba(255,255,255,.26);
+  --g-spec-2: rgba(255,255,255,.05);
+  --g-glow: rgba(255,255,255,.34);
+  --g-sh-sm: 0 6px 16px rgba(0,0,0,.42);
+  --g-sh: 0 10px 28px rgba(0,0,0,.46), 0 1px 3px rgba(0,0,0,.40);
+  --g-sh-lg: 0 20px 60px rgba(0,0,0,.58), 0 2px 8px rgba(0,0,0,.40);
+}
+
+/* الأسطح الكبيرة وحدها تنتظر ضبابية حقيقية: القوائم والأوراق تطفو فوق
+   طبقة تعتيم لا فوق مرآة، فلا يصحّ أن تكون شفافة بلا تمويه. */
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html:not(.noblur) {
+    --g-fill-lg: rgba(255,255,255,.60);
+  }
+  html[data-theme="dark"]:not(.noblur) {
+    --g-fill-lg: rgba(26,26,30,.60);
+  }
+}
+
+html.noblur *,
+html.noblur *::before,
+html.noblur *::after {
+  -webkit-backdrop-filter: none !important;
+          backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   1) الشريط العلوي: كبسولات زجاجية عائمة منفصلة فوق المحتوى
+   ========================================================================== */
+
+html.glass .topbar {
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: calc(56px + var(--sat));
+  min-height: calc(56px + var(--sat));
+  background: none;
+  padding: var(--sat) 10px 0;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+html.glass .topbar > * { pointer-events: auto; }
+
+html.glass .topbar .icon-btn,
+html.glass .topbar .model-btn,
+html.glass .topbar .mode-seg {
+  position: relative;
+  overflow: hidden;
+  height: 40px;
+  border-radius: 999px;
+  background-color: var(--g-fill-sm);
+  box-shadow:
+    inset 0 1px 0 var(--g-top),
+    inset 0 -1px 0 var(--g-bot),
+    inset 0 0 0 1px var(--g-ring),
+    var(--g-sh-sm);
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+  -webkit-transition: -webkit-transform .26s var(--g-rel), background-color .2s ease;
+          transition: transform .26s var(--g-rel), background-color .2s ease;
+}
+
+/* المبدّل زجاجاً: الحاوية شفّافة يمرّ خلفها لون المحتوى، والحبّة لوح
+   أبيض نقيّ يطفو فوقها بحافة علوية لامعة كما في مقسّمات iOS 26 */
+html.glass .topbar .mode-seg {
+  flex: 0 0 auto;
+  padding: 3px;
+  margin: 0 8px;
+}
+html.glass .mode-knob {
+  top: 3px;
+  bottom: 3px;
+  right: 3px;
+  background: rgba(255,255,255,.94);
+  box-shadow:
+    0 1px 3px rgba(0,0,0,.16),
+    0 0 0 .5px rgba(0,0,0,.04),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(255,255,255,.52);
+}
+html.glass .mode-opt { height: 34px; line-height: 34px; }
+html[data-theme="dark"].glass .mode-knob {
+  background: rgba(88,88,92,.90);
+  box-shadow:
+    0 1px 3px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+html.glass .topbar .model-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+  margin: 0 8px;
+  padding: 0 15px;
+}
+/* النصّ يملأ الكبسولة بلا قصّ: القيد النسبي القديم كان يصغّرها إلى حدّ الحذف */
+html.glass .topbar .model-btn span { max-width: none; }
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .topbar .icon-btn,
+  html.glass .topbar .model-btn,
+  html.glass .topbar .mode-seg {
+    -webkit-backdrop-filter: blur(var(--g-blur-sm)) saturate(var(--g-sat)) brightness(var(--g-bright));
+            backdrop-filter: blur(var(--g-blur-sm)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  }
+}
+html.glass .topbar .icon-btn.ghost {
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+html.glass .topbar .icon-btn:active,
+html.glass .topbar .model-btn:active {
+  background-color: var(--g-fill);
+  -webkit-transform: translateZ(0) scale(.94);
+          transform: translateZ(0) scale(.94);
+  -webkit-transition-duration: .12s;
+          transition-duration: .12s;
+  -webkit-transition-timing-function: var(--g-press);
+          transition-timing-function: var(--g-press);
+}
+html.glass .topbar .model-btn:active {
+  -webkit-transform: translateZ(0) scale(.965);
+          transform: translateZ(0) scale(.965);
+}
+
+/* الحيّز الذي تحتله الكبسولات العائمة فوق المحتوى */
+html.glass .scroller { padding-top: calc(58px + var(--sat)); }
+
+/* ==========================================================================
+   2) حافة التمرير: المحتوى يذوب قبل أن يلامس الزجاج
+   ========================================================================== */
+
+/* شريط الحالة وحده يبقى صلباً بلون الصفحة كي تُقرأ الساعة والبطّارية،
+   ولا يمرّ خلفهما نصّ مقطوع. ما تحته تتكفّل به المرآة. */
+html.glass .edge-top {
+  display: block;
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: var(--sat);
+  pointer-events: none;
+  z-index: 5;
+  background-color: var(--bg);
+}
+
+/* --------------------------------------------------------------- المرآة
+   backdrop-filter لا تركّبه كثير من محرّكات WebView على أندرويد، فيخرج
+   السطح أبيض مصمتاً بلا أي انعكاس. بدله نرسم هنا نسخة حيّة ممّا يمرّ
+   خلف الطبقة العائمة ونموّهها بمرشّح filter العادي — وهو مدعوم دائماً —
+   ثم نجلس الكبسولات الشفافة فوقها. النتيجة انعكاس حقيقي للألوان على كل
+   جهاز، لا محاكاة.
+   الطبقة أوسع من الشاشة بمقدار الهامش كي لا تتلاشى حوافّها داخل الإطار،
+   وقناع تدرّجي يذيب أسفلها في المحتوى الحادّ تماماً كما في iOS. */
+html.glass .gmirror {
+  display: block;
+  position: absolute;
+  left: -28px; right: -28px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+  background-color: var(--bg);
+  -webkit-filter: blur(var(--g-mir-blur)) saturate(var(--g-mir-sat)) brightness(var(--g-mir-bright));
+          filter: blur(var(--g-mir-blur)) saturate(var(--g-mir-sat)) brightness(var(--g-mir-bright));
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+}
+html.glass .gmirror-top {
+  top: calc(var(--sat) - 28px);
+  height: 116px;
+  -webkit-mask-image: -webkit-linear-gradient(top,
+      rgba(0,0,0,0) 0px, rgba(0,0,0,1) 28px,
+      rgba(0,0,0,1) 72px, rgba(0,0,0,0) 116px);
+}
+html.glass .gmirror-bot {
+  bottom: -28px;
+  height: 124px;
+  -webkit-mask-image: -webkit-linear-gradient(bottom,
+      rgba(0,0,0,0) 0px, rgba(0,0,0,1) 28px,
+      rgba(0,0,0,1) 94px, rgba(0,0,0,0) 124px);
+}
+html.glass .gmirror-in {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  will-change: transform;
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+}
+
+/* جهاز لا يلحق بنصف قطر التمويه الكامل أثناء التمرير يُخفَّف عليه بدل
+   أن تتوقّف المرآة عن ملاحقة المحتوى. */
+html.mirlite { --g-mir-blur: 9px; }
+/* الصبغة تعلو النسخة وتدخل المرشّح معها، فتبقى الحافة ناعمة */
+html.glass .gmirror::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: var(--g-mir-tint);
+}
+/* النسخة مرآة بصرية بحتة: لا تلتقط لمساً ولا تعرض مؤشّر كتابة يرفّ */
+html.glass .gmirror-in .cursor,
+html.glass .gmirror-in .actions,
+html.glass .gmirror-in button { display: none !important; }
+
+/* جهاز ثبت بالقياس أنه يركّب backdrop-filter لا يحتاج المرآة إطلاقاً.
+   ضبابية المركّب تُحسب مع كل إطار تمرير داخل الـGPU، فتلتصق بالمحتوى
+   بلا تأخّر، بينما المرآة نسخة يحرّكها جافاسكربت فتتخلّف بإطار أو أكثر.
+   هنا نطفئها ونترك الشريط العلوي نفسه يموّه ما يمرّ خلفه. */
+html.hasblur .gmirror { display: none !important; }
+
+html.hasblur.glass .edge-top {
+  height: calc(74px + var(--sat));
+  z-index: 3;
+  background-color: var(--g-mir-tint);
+  background-image: -webkit-linear-gradient(top,
+      var(--g-veil) 0px, var(--g-veil-0) var(--sat));
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(var(--g-mir-bright));
+          backdrop-filter: blur(20px) saturate(190%) brightness(var(--g-mir-bright));
+  -webkit-mask-image: -webkit-linear-gradient(top,
+      rgba(0,0,0,1) 0%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 100%);
+}
+
+/* وأسفل الشاشة المثل: تلاشٍ مموّه تحت صندوق الكتابة بدل ستارة بلون الصفحة */
+html.hasblur.glass .composer-wrap::before {
+  height: calc(26px + var(--sab));
+  background-color: var(--g-mir-tint);
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(var(--g-mir-bright));
+          backdrop-filter: blur(20px) saturate(190%) brightness(var(--g-mir-bright));
+  -webkit-mask-image: -webkit-linear-gradient(bottom,
+      rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0) 100%);
+}
+
+
+/* --------------------------------------------------------------- الانعكاس
+   تدرّج لمعان ثابت فوق التعبئة: ضوء كثيف في الثلث العلوي ينطفئ عند خطّ
+   الوسط ثم يعود خافتاً عند القاع، فيبدو السطح محدّباً ومصقولاً. */
+html.glass .topbar .icon-btn,
+html.glass .topbar .model-btn,
+html.glass .scroll-down,
+html.glass .composer,
+html.glass .popmenu,
+html.glass .sheet {
+  background-image: -webkit-linear-gradient(top,
+      rgba(255,255,255,.58) 0%, rgba(255,255,255,.20) 34%,
+      rgba(255,255,255,0) 50%, rgba(255,255,255,.12) 100%);
+  background-image: linear-gradient(to bottom,
+      rgba(255,255,255,.58) 0%, rgba(255,255,255,.20) 34%,
+      rgba(255,255,255,0) 50%, rgba(255,255,255,.12) 100%);
+}
+html[data-theme="dark"].glass .topbar .icon-btn,
+html[data-theme="dark"].glass .topbar .model-btn,
+html[data-theme="dark"].glass .scroll-down,
+html[data-theme="dark"].glass .composer,
+html[data-theme="dark"].glass .popmenu,
+html[data-theme="dark"].glass .sheet {
+  background-image: none;
+}
+/* اللمعان يبقى في كل الأحوال: السطح شفّاف فوق مرآة حقيقية لا فوق بياض */
+
+/* ==========================================================================
+   3) صندوق الكتابة: كبسولة زجاجية عائمة والمحادثة تمرّ خلفها
+   ========================================================================== */
+
+html.glass .composer-wrap {
+  position: absolute;
+  right: 0; bottom: 0; left: 0;
+  background: none;
+  padding: 6px 12px 10px;
+  z-index: 7;
+}
+/* شريط التنقّل السفلي وحده يبقى صلباً بلون الصفحة؛ ما فوقه تتكفّل به
+   المرآة السفلية، فلا تعود ستارة بيضاء تمسح ألوان ما خلف صندوق الكتابة. */
+html.glass .composer-wrap::before {
+  content: "";
+  position: absolute;
+  right: 0; bottom: 0; left: 0;
+  height: var(--sab);
+  pointer-events: none;
+  z-index: -1;
+  background-color: var(--bg);
+}
+
+html.glass .composer {
+  position: relative;
+  background-color: var(--g-fill);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 var(--g-top),
+    inset 0 -1px 0 var(--g-bot),
+    var(--g-sh);
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .composer {
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+            backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  }
+}
+/* البريق: مصدر ضوء واحد من أعلى الكبسولة */
+html[data-theme="dark"].glass .composer::after { display: none; }
+html.glass .composer::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 56%;
+  border-radius: 28px 28px 0 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: -webkit-radial-gradient(50% 0%, 120% 92%,
+      var(--g-spec) 0%, var(--g-spec-2) 42%, rgba(255,255,255,0) 76%);
+  background-image: radial-gradient(120% 92% at 50% 0%,
+      var(--g-spec) 0%, var(--g-spec-2) 42%, rgba(255,255,255,0) 76%);
+}
+html.glass .composer > * { position: relative; z-index: 1; }
+
+/* ممنوع زجاج فوق زجاج: أزرار الكبسولة تبقى أسطحاً بسيطة */
+html.glass .comp-btn:active,
+html.glass .tool-btn:active { background-color: rgba(127,127,127,.18); }
+/* زرّ المحادثة الصوتية قرص مصمت لا يتحوّل إلى سطح رمادي عند الضغط */
+html.glass #btnMic:active { background-color: var(--fg); }
+html.glass .tool-btn {
+  background-color: rgba(255,255,255,.44);
+  border-color: var(--g-ring);
+}
+html[data-theme="dark"].glass .tool-btn { background-color: rgba(255,255,255,.09); }
+
+/* ==========================================================================
+   4) الأوراق والقوائم والحوار: مادة أسمك لأن مساحتها أكبر
+   ========================================================================== */
+
+html.glass .sheet,
+html.glass .popmenu,
+html.glass .dlg {
+  background-color: var(--g-fill-lg);
+  box-shadow:
+    inset 0 1px 0 var(--g-top),
+    inset 0 0 0 1px var(--g-ring),
+    var(--g-sh-lg);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .sheet,
+  html.glass .popmenu,
+  html.glass .dlg {
+    -webkit-backdrop-filter: blur(var(--g-blur-lg)) saturate(var(--g-sat)) brightness(var(--g-bright));
+            backdrop-filter: blur(var(--g-blur-lg)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  }
+}
+html.glass .sheet { border-radius: 30px 30px 0 0; }
+html.glass .popmenu { border-radius: 18px; }
+
+/* حجب أخفّ: المادة نفسها تفصل الطبقات، فلا داعي لتعتيم يخفي ما خلفها */
+html.glass .sheet-scrim { background-color: rgba(0,0,0,.18); }
+html.glass .menu-scrim { background-color: rgba(0,0,0,.10); }
+
+/* الصفحات الكاملة تبقى صلبة: المادة لطبقة التنقّل لا لخلفية المحتوى */
+html.glass .page { background: var(--bg); }
+
+/* ==========================================================================
+   5) الشريط الجانبي: سطح كبير، أعلى عتامة وبلا انقلاب لون
+   ========================================================================== */
+
+html.glass .sidebar {
+  background-color: var(--g-fill-lg);
+  box-shadow: -1px 0 0 var(--g-ring), -18px 0 50px rgba(16,20,32,.14);
+}
+html[data-theme="dark"].glass .sidebar {
+  box-shadow: -1px 0 0 var(--g-ring), -18px 0 50px rgba(0,0,0,.60);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .sidebar {
+    -webkit-backdrop-filter: blur(var(--g-blur-lg)) saturate(var(--g-sat));
+            backdrop-filter: blur(var(--g-blur-lg)) saturate(var(--g-sat));
+  }
+}
+/* حقل البحث داخل الشريط الجانبي: حافة متداخلة المركز مع حافة الشريط */
+html.glass .sidebar .search-box {
+  background-color: rgba(127,127,127,.12);
+  border-color: var(--g-ring);
+}
+
+/* ==========================================================================
+   6) عناصر عائمة أخرى
+   ========================================================================== */
+
+html.glass .scroll-down {
+  background-color: var(--g-fill-sm);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 var(--g-top),
+    inset 0 0 0 1px var(--g-ring),
+    var(--g-sh-sm);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .scroll-down {
+    -webkit-backdrop-filter: blur(var(--g-blur-sm)) saturate(var(--g-sat)) brightness(var(--g-bright));
+            backdrop-filter: blur(var(--g-blur-sm)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  }
+}
+
+html.glass .toast {
+  background-color: rgba(18,18,20,.82);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.40);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .toast {
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+            backdrop-filter: blur(16px) saturate(170%);
+  }
+}
+
+/* ترويسة الصفحات الداخلية وألسنة الدفاتر: أشرطة تنقّل ملتصقة */
+html.glass .page-top,
+html.glass .nb-tabs {
+  background-color: var(--g-fill);
+  box-shadow: 0 1px 0 var(--g-ring);
+}
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  html.glass .page-top,
+  html.glass .nb-tabs {
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+            backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  }
+}
+
+/* ==========================================================================
+   7) وهج الضغط: ضوء ينبع من تحت الإصبع ثم يخبو
+   ========================================================================== */
+
+html.glass .topbar .icon-btn::after,
+html.glass .topbar .model-btn::after,
+html.glass .scroll-down::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background-image: -webkit-radial-gradient(var(--g-x) var(--g-y), 70% 110%,
+      var(--g-glow) 0%, rgba(255,255,255,0) 70%);
+  background-image: radial-gradient(70% 110% at var(--g-x) var(--g-y),
+      var(--g-glow) 0%, rgba(255,255,255,0) 70%);
+  -webkit-transition: opacity .34s ease-out;
+          transition: opacity .34s ease-out;
+}
+html.glass .topbar .icon-btn:active::after,
+html.glass .topbar .model-btn:active::after,
+html.glass .scroll-down:active::after {
+  opacity: 1;
+  -webkit-transition-duration: .1s;
+          transition-duration: .1s;
+}
+html.glass .scroll-down { position: absolute; overflow: hidden; }
+
+/* ==========================================================================
+   8) الحركة: انكماش عند الضغط وارتداد عند الإفلات
+   ========================================================================== */
+
+html.glass .chip,
+html.glass .nb-card,
+html.glass .nb-studio-card,
+html.glass .sb-item,
+html.glass .sheet-item {
+  -webkit-transition: -webkit-transform .26s var(--g-rel), background-color .2s ease;
+          transition: transform .26s var(--g-rel), background-color .2s ease;
+}
+html.glass .chip:active,
+html.glass .nb-card:active,
+html.glass .nb-studio-card:active,
+html.glass .sb-item:active,
+html.glass .sheet-item:active {
+  -webkit-transform: scale(.965);
+          transform: scale(.965);
+  -webkit-transition-duration: .12s;
+          transition-duration: .12s;
+  -webkit-transition-timing-function: var(--g-press);
+          transition-timing-function: var(--g-press);
+}
+html.glass .send-btn,
+html.glass .comp-btn {
+  -webkit-transition: -webkit-transform .26s var(--g-rel), background-color .2s ease;
+          transition: transform .26s var(--g-rel), background-color .2s ease;
+}
+html.glass .send-btn:active,
+html.glass .comp-btn:active {
+  -webkit-transform: scale(.9);
+          transform: scale(.9);
+  -webkit-transition-duration: .12s;
+          transition-duration: .12s;
+  -webkit-transition-timing-function: var(--g-press);
+          transition-timing-function: var(--g-press);
+}
+
+/* ==========================================================================
+   9) إمكانية الوصول: بلا مرونة ولا حركة عند طلب تقليل الحركة
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html.glass .chip,
+  html.glass .nb-card,
+  html.glass .nb-studio-card,
+  html.glass .sb-item,
+  html.glass .sheet-item,
+  html.glass .send-btn,
+  html.glass .comp-btn,
+  html.glass .topbar .icon-btn,
+  html.glass .topbar .model-btn {
+    -webkit-transition-duration: 1ms !important;
+            transition-duration: 1ms !important;
+  }
+  html.glass .chip:active,
+  html.glass .nb-card:active,
+  html.glass .nb-studio-card:active,
+  html.glass .sb-item:active,
+  html.glass .sheet-item:active,
+  html.glass .send-btn:active,
+  html.glass .comp-btn:active,
+  html.glass .topbar .icon-btn:active,
+  html.glass .topbar .model-btn:active {
+    -webkit-transform: none;
+            transform: none;
+  }
+}
