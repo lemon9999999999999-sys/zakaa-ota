@@ -1,29 +1,29 @@
 {
-  "rev": 70,
+  "rev": 71,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r70/config.json",
+      "path": "r71/config.json",
       "dest": "config.json",
       "sha256": "0f275654a50c66eb3a738b85b670acd7b20a567c6ba57e7fdb3b483dca27cc67"
     },
     {
-      "path": "r68/account.css",
+      "path": "r71/account.css",
       "dest": "www/account.css",
       "sha256": "103c24faa2d6fc06e767ec1bd98f0be40d5ed135ddb75f1059f5d8626f11abf3"
     },
     {
-      "path": "r68/account.js",
+      "path": "r71/account.js",
       "dest": "www/account.js",
       "sha256": "364aa3bddcdad6a3acab6d6fe6cf8d7946f93e1ec1ca4f894944b78291fdb434"
     },
     {
-      "path": "r70/app.js",
+      "path": "r71/app.js",
       "dest": "www/app.js",
-      "sha256": "b9dcf43934b612bfb7031965f2ebfd16ea0a3d49e9b22c494ff3c3121a4ab08f"
+      "sha256": "93f8729ae9e55133d5659d6dbd5d163ffd87a2c6f2dd7dbd96a3c81e1093c7dd"
     },
     {
-      "path": "r68/dark.css",
+      "path": "r71/dark.css",
       "dest": "www/dark.css",
       "sha256": "88b0ec3cf6e351f7daf6d1e2f88d11b33d48f89d79bca586895633790eae135c"
     },
@@ -33,52 +33,52 @@
       "sha256": "983c07cdfba6c3e0427dbcce7794d4cd8453ec5d3cc6d917dd617e9b5803867c"
     },
     {
-      "path": "r68/glass.css",
+      "path": "r71/glass.css",
       "dest": "www/glass.css",
       "sha256": "d01d761f821d0195d97c3d132f91ed8873b8fbf86be0d3404b2194c43db56e85"
     },
     {
-      "path": "r70/index.html",
+      "path": "r71/index.html",
       "dest": "www/index.html",
       "sha256": "b112bdae6939e570090fedb82dc3610bdd3b07d507e7978dc541baa0e7563419"
     },
     {
-      "path": "r68/notebook.js",
+      "path": "r71/notebook.js",
       "dest": "www/notebook.js",
       "sha256": "c07a054fb2c5b0a82e1162a8258d115910a83f1825c269ac115b3be0bcfd8b6d"
     },
     {
-      "path": "r68/notify.css",
+      "path": "r71/notify.css",
       "dest": "www/notify.css",
       "sha256": "cec4c78bbf8c599afee719134c35d686e9dd918ed92075551ee8633a5bac7d11"
     },
     {
-      "path": "r68/notify.js",
+      "path": "r71/notify.js",
       "dest": "www/notify.js",
       "sha256": "2df4baf9550c55aeeaf2fdb1ff2161290fd377dcea560de93ef767a8106a614b"
     },
     {
-      "path": "r68/rev-api.js",
+      "path": "r71/rev-api.js",
       "dest": "www/rev-api.js",
       "sha256": "4e45bbfcedd1878f34aaa96ae5e25d0ff2d229f7c678b9c1d651ce36babd9a84"
     },
     {
-      "path": "r70/styles.css",
+      "path": "r71/styles.css",
       "dest": "www/styles.css",
       "sha256": "b4ddd9553598936e2ac16ba87d98cec24bad735a42fec7bf2600f74704a9761f"
     },
     {
-      "path": "r68/tts.js",
+      "path": "r71/tts.js",
       "dest": "www/tts.js",
       "sha256": "18c13f00d7898707aa31eee067a331876a1a27a5451b682cef91853fe1444a4c"
     },
     {
-      "path": "r68/voice.css",
+      "path": "r71/voice.css",
       "dest": "www/voice.css",
       "sha256": "5c60dd40d52d00cff5367ccc59296e2d99632a51cbec9814f52e2ff645f00f76"
     },
     {
-      "path": "r68/voice.js",
+      "path": "r71/voice.js",
       "dest": "www/voice.js",
       "sha256": "e2ae9743557d5b18ff1000035f2d49806f59e38d27c8d51a9de5c374164d769b"
     }
