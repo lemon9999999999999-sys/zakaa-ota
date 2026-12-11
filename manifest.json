@@ -1,9 +1,9 @@
 {
-  "rev": 71,
+  "rev": 72,
   "minVersionCode": 13,
   "files": [
     {
-      "path": "r71/config.json",
+      "path": "r72/config.json",
       "dest": "config.json",
       "sha256": "0f275654a50c66eb3a738b85b670acd7b20a567c6ba57e7fdb3b483dca27cc67"
     },
